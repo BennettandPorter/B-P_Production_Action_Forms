@@ -5,69 +5,52 @@
     <title>Auto Owners Form</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pikaday/css/pikaday.css" />
-   <style>
-  .star {
-    color: #ef4444;
-    margin-left: 2px;
-  }
-
-  .modal-bg {
-    background: rgba(0,0,0,0.4);
-  }
-
-  .hidden {
-    display: none;
-  }
-
-  .all-form-data {
-    font-family: 'Courier New', monospace;
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
-  select:disabled {
-    background: #e5e7eb;
-    color: #6b7280;
-    cursor: not-allowed;
-  }
-
-  .tooltip-container {
-    position: relative;
-  }
-
-  .tooltip-legend {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    position: relative;
-  }
-
-  .tooltiptext {
-    visibility: hidden;
-    opacity: 0;
-    width: 260px;
-    background-color: #374151;
-    color: #fff;
-    text-align: center;
-    border-radius: 6px;
-    padding: 8px 10px;
-    position: absolute;
-    z-index: 10;
-    bottom: 125%;
-    left: 0;
-    transition: opacity 0.2s ease-in-out;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.4;
-    pointer-events: none;
-  }
-
-  .tooltip-legend:hover .tooltiptext {
-    visibility: visible;
-    opacity: 1;
-  }
-</style>
+    <style>
+      .star { color: #ef4444; margin-left: 2px; }
+      .modal-bg { background: rgba(0,0,0,0.4); }
+      .hidden { display: none; }
+      .all-form-data {
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      select:disabled, input:disabled {
+        background: #e5e7eb;
+        color: #6b7280;
+        cursor: not-allowed;
+      }
+      .tooltip-container { position: relative; }
+      .tooltip-legend {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        position: relative;
+      }
+      .tooltiptext {
+        visibility: hidden;
+        opacity: 0;
+        width: 260px;
+        background-color: #374151;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 8px 10px;
+        position: absolute;
+        z-index: 10;
+        bottom: 125%;
+        left: 0;
+        transition: opacity 0.2s ease-in-out;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.4;
+        pointer-events: none;
+      }
+      .tooltip-legend:hover .tooltiptext {
+        visibility: visible;
+        opacity: 1;
+      }
+    </style>
   </head>
   <body class="bg-gray-100 flex items-center justify-center min-h-screen p-6">
     <form
@@ -127,19 +110,6 @@
       <section class="bg-gray-50 border rounded-xl p-6 shadow-inner" aria-label="Vehicle Section">
         <h3 class="text-xl font-semibold mb-4 text-gray-700">Vehicle Section</h3>
 
-        <div class="mb-4 tooltip-container">
-          <fieldset class="border-none p-0">
-            <legend class="block text-sm font-medium text-gray-700 mb-1 tooltip-legend">
-              Do you know the VIN of the Old Vehicle?<span class="star">*</span>
-              <span class="tooltiptext">If "VIN Known" is set to No, the request will go manual.</span>
-            </legend>
-            <div class="flex space-x-6">
-              <label class="inline-flex items-center"><input type="radio" name="Do_you_know_the_VIN_of_this_vehicle__c" value="Y" class="mr-2" />Yes</label>
-              <label class="inline-flex items-center"><input type="radio" name="Do_you_know_the_VIN_of_this_vehicle__c" value="N" class="mr-2" />No</label>
-            </div>
-          </fieldset>
-        </div>
-
         <div class="mb-4">
           <label for="00NU700000616Sv" class="block text-sm font-medium text-gray-700">VIN Number of Old Vehicle<span class="star">*</span></label>
           <input id="00NU700000616Sv" name="VIN_number__c" maxlength="255" size="20" type="text" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm" autocomplete="off" />
@@ -167,8 +137,8 @@
           <label for="00NU7000007qMA6" class="block text-sm font-medium text-gray-700">Anti-Theft<span class="star">*</span></label>
           <select id="00NU7000007qMA6" name="Anti_Theft__c" title="Anti-Theft" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm">
             <option value="">--None--</option>
-            <option value="Category 1">Category 1</option>
-            <option value="Category 2">Category 2</option>
+            <option value="Category 1">Category 1 (Alarm System)</option>
+            <option value="Category 2">Category 2 (Fuel system or Ignition disabling device)</option>
           </select>
         </div>
       </section>
@@ -225,16 +195,37 @@
           </div>
 
           <div>
-            <label for="00NU7000007qNcP" class="block text-sm font-medium text-gray-700">Additional Expense<span class="star">*</span></label>
+            <label for="00NU7000007qNcP" class="block text-sm font-medium text-gray-700">Additional Expense (Rental Car Coverage)<span class="star">*</span></label>
             <select id="00NU7000007qNcP" name="Additional_Expense__c" title="Additional Expense" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm">
               <option value="No Coverage">No Coverage</option>
               <option value="30 / 900">30 / 900</option><option value="40 / 1,200">40 / 1,200</option><option value="50 / 1,500">50 / 1,500</option><option value="75 / 2,250">75 / 2,250</option><option value="100 / 3,000">100 / 3,000</option><option value="150 / 4,500">150 / 4,500</option>
             </select>
           </div>
 
-          <div>
-            <label for="00NU7000007qNkT" class="block text-sm font-medium text-gray-700">Loan / Lease Gap<span class="star">*</span></label>
-            <select id="00NU7000007qNkT" name="Loan_Lease_Gap__c" title="Loan / Lease Gap" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm">
+          <div class="relative group">
+            <div
+              id="loanLeaseGapHelp"
+              role="tooltip"
+              class="hidden group-hover:block absolute z-50 bottom-full left-0 mb-2 w-80 rounded-lg border border-red-400 bg-red-50 p-3 text-sm font-bold text-red-700 shadow-lg"
+            >
+              <p>
+                Loan Gap is physical damage coverage that will cover the amount of this loan if it is greater than the actual cash value of the item at the time of loss.
+              </p>
+              <p class="mt-2">
+                Lease Gap provides coverage limits in excess of the actual cash value of the leased vehicle.
+              </p>
+            </div>
+
+            <label for="00NU7000007qNkT" class="block text-sm font-medium text-gray-700">
+              Loan / Lease Gap<span class="star">*</span>
+            </label>
+
+            <select
+              id="00NU7000007qNkT"
+              name="Loan_Lease_Gap__c"
+              title="Loan / Lease Gap"
+              class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+            >
               <option value="No Coverage">No Coverage</option>
               <option value="Loan Gap">Loan Gap</option>
               <option value="Lease Gap">Lease Gap</option>
@@ -249,17 +240,73 @@
           </div>
 
           <div>
-            <label for="00NU7000007qNyz" class="block text-sm font-medium text-gray-700">Limited Transport/Network Comp Driver<span class="star">*</span></label>
+            <label for="00NU7000007qNyz" class="block text-sm font-medium text-gray-700">Limited Transport/Network Comp Driver (Rideshare Endorsement)<span class="star">*</span></label>
             <select id="00NU7000007qNyz" name="Limited_Transport_Network_Comp_Driver__c" title="Limited Transport/Network Comp Driver" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm">
               <option value="Yes">Yes</option><option value="No">No</option>
             </select>
+
+            <div class="relative group hidden mt-4" id="purchasePriceGuaranteeWrapper">
+              <div
+                id="purchasePriceGuaranteeHelp"
+                role="tooltip"
+                class="hidden group-hover:block absolute z-50 bottom-full left-0 mb-2 w-80 rounded-lg border border-red-400 bg-red-50 p-3 text-sm font-bold text-red-700 shadow-lg"
+              >
+                Auto-Owners’ Purchase Price Guarantee is an optional auto insurance endorsement that protects your investment by covering the depreciation of your new car after an accident.
+              </div>
+
+              <label for="00NU700000BsfFy" class="block text-sm font-medium text-gray-700">
+                Purchase Price Guarantee<span class="star">*</span>
+              </label>
+
+              <select
+                id="00NU700000BsfFy"
+                name="PurchasePriceGuarantee__c"
+                title="Purchase Price Guarantee"
+                class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+              >
+                <option value="">--None--</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
           </div>
 
           <div>
-            <label for="00NU7000007qO2D" class="block text-sm font-medium text-gray-700">Original Equipment Manufacturer Parts<span class="star">*</span></label>
+            <label for="00NU7000007qO2D" class="block min-h-[2.5rem] text-sm leading-5 font-medium text-gray-700">Original Equipment Manufacturer Parts<span class="star">*</span></label>
             <select id="00NU7000007qO2D" name="Original_Equipment_Manufacturer_Parts__c" title="Original Equipment Manufacturer Parts" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm">
               <option value="Yes">Yes</option><option value="No">No</option>
             </select>
+
+            <div class="hidden mt-4 relative group" id="purchasePriceDateWrapper">
+
+    <!-- Purchase Price Date Tooltip -->
+    <div
+        id="purchasePriceDateHelp"
+        role="tooltip"
+        class="hidden group-hover:block absolute z-50 bottom-full left-0 mb-2 w-80 rounded-lg border border-red-400 bg-red-50 p-3 text-sm font-bold text-red-700 shadow-lg"
+    >
+        Purchase Price Guarantee coverage provides the original purchase
+        price of the insured vehicle until the first renewal after the
+        vehicle purchase date is two years in the past. To select this
+        coverage, the vehicle must carry comprehensive and/or collision
+        coverage and be originally titled to the insured. Purchase Price
+        Guarantee cannot be applied to leased vehicles.
+    </div>
+
+    <label for="00NUI000017TQhZ" class="block text-sm font-medium text-gray-700">
+        Purchase Price Date (MM/DD/YYYY)<span class="star">*</span>
+    </label>
+    <input
+        type="text"
+        id="00NUI000017TQhZ"
+        name="Purchase_Date__c"
+        placeholder="MM/DD/YYYY"
+        maxlength="10"
+        class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+        autocomplete="off"
+    />
+</div>
+            
           </div>
         </div>
       </section>
@@ -308,7 +355,7 @@
           <div class="flex flex-col">
             <label for="00NU7000007lLwD" class="text-sm font-medium text-gray-700">State<span class="star">*</span></label>
             <select id="00NU7000007lLwD" name="License_State_AutoOwners__c" title="License State AutoOwners" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm">
-                <option value="">--None--</option>
+              <option value="">--None--</option>
               <option value="AK">AK</option>
               <option value="AL">AL</option>
               <option value="AR">AR</option>
@@ -421,6 +468,21 @@
               return new Date(y, m - 1, d);
             },
           });
+
+          new Pikaday({
+            field: document.getElementById("00NUI000017TQhZ"),
+            format: "MM/DD/YYYY",
+            toString(date) {
+              const d = String(date.getDate()).padStart(2, "0");
+              const m = String(date.getMonth() + 1).padStart(2, "0");
+              const y = date.getFullYear();
+              return `${m}/${d}/${y}`;
+            },
+            parse(dateString) {
+              const [m, d, y] = dateString.split("/");
+              return new Date(y, m - 1, d);
+            },
+          });
         }
 
         const form = document.getElementById("mainForm");
@@ -440,10 +502,48 @@
         const loanLeaseGapSelect = document.getElementById("00NU7000007qNkT");
         const lienLeaseSection = document.getElementById("lienLeaseSection");
 
+        const fullGlassSelect = document.getElementById("00NU7000007qN69");
+        const additionalExpenseSelect = document.getElementById("00NU7000007qNcP");
         const customizationsSelect = document.getElementById("00NU7000007qNFp");
         const customLimitWrapper = document.getElementById("customLimitWrapper");
         const customLimitInput = document.getElementById("00NU7000007qNKf");
+
+        const originalTitleholderSelect = document.getElementById("00NU7000007qNu9");
+        const purchasePriceGuaranteeWrapper = document.getElementById("purchasePriceGuaranteeWrapper");
+        const purchasePriceGuaranteeSelect = document.getElementById("00NU700000BsfFy");
+
+        const purchasePriceDateWrapper = document.getElementById("purchasePriceDateWrapper");
+        const purchasePriceDateInput = document.getElementById("00NUI000017TQhZ");
+
         const lienLeaseTypeSelect = document.getElementById("00NU7000007qO73");
+
+        const requiredFieldIds = [
+          "email",
+          "00NU7000005zuX3",
+          "00NU7000005zuLl",
+          "00NU700000616Sv",
+          "00NU7000006Knh3",
+          "00NU7000007qMA6",
+          "00NU7000006NdwT",
+          "00NU7000006Ne7l",
+          "00NU7000007qN69",
+          "00NU7000007qNFp",
+          "00NU7000007qNSj",
+          "00NU7000007qNcP",
+          "00NU7000007qNkT",
+          "00NU7000007qNu9",
+          "00NU7000007qNyz",
+          "00NU7000007qO2D"
+        ];
+
+        function addRequiredAttributes() {
+          requiredFieldIds.forEach((id) => {
+            const field = document.getElementById(id);
+            if (field) {
+              field.setAttribute("required", "required");
+            }
+          });
+        }
 
         function syncRequestType() {
           const checkedRadio = document.querySelector('input[name="requestTypeRadios"]:checked');
@@ -456,31 +556,55 @@
           }
         }
 
+        function updateCustomLimitVisibility() {
+          if (customizationsSelect.value === "Custom Limit" && !customizationsSelect.disabled) {
+            customLimitWrapper.classList.remove("hidden");
+          } else {
+            customLimitWrapper.classList.add("hidden");
+            customLimitInput.value = "";
+          }
+        }
+
         function clearLienLeaseFields() {
-          const fields = [
-            "00NU7000007qO73","00NU7000007QpKb","00NU7000007qU9F","00NU7000007rAur",
-            "00NU7000007QpPR","00NU7000007QpUH","00NU7000007QpcL","00NU7000007lLwD",
-            "00NU7000007qTgD","00NU7000007qTpt"
+          const lienLeaseFields = [
+            "00NU7000007qO73",
+            "00NU7000007QpKb",
+            "00NU7000007qU9F",
+            "00NU7000007rAur",
+            "00NU7000007QpPR",
+            "00NU7000007QpUH",
+            "00NU7000007QpcL",
+            "00NU7000007lLwD",
+            "00NU7000007qTgD",
+            "00NU7000007qTpt"
           ];
-          fields.forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) el.value = "";
+
+          lienLeaseFields.forEach((id) => {
+            const field = document.getElementById(id);
+            if (field) field.value = "";
           });
+
           syncLienLeaseType();
         }
 
         function updateLienLeaseVisibility() {
-          const bothNoCoverage =
-            compDeductible.value === "No Coverage" &&
-            collisionDeductible.value === "No Coverage";
+          const comprehensiveNoCoverage = compDeductible.value === "No Coverage";
 
-          if (bothNoCoverage) {
+          if (comprehensiveNoCoverage) {
+            loanLeaseGapSelect.disabled = true;
+            loanLeaseGapSelect.value = "No Coverage";
+            loanLeaseGapSelect.removeAttribute("required");
+
             lienLeaseSection.classList.add("hidden");
             clearLienLeaseFields();
             return;
           }
 
+          loanLeaseGapSelect.disabled = false;
+          loanLeaseGapSelect.setAttribute("required", "required");
+
           const showLienLease = ["No Coverage", "Loan Gap", "Lease Gap"].includes(loanLeaseGapSelect.value);
+
           if (showLienLease) {
             lienLeaseSection.classList.remove("hidden");
           } else {
@@ -489,53 +613,90 @@
           }
         }
 
-        function updateLoanLeaseGapState() {
-          const bothNoCoverage =
-            compDeductible.value === "No Coverage" &&
-            collisionDeductible.value === "No Coverage";
+        function updateComprehensiveDependentFields() {
+          const comprehensiveNoCoverage = compDeductible.value === "No Coverage";
 
-          loanLeaseGapSelect.disabled = bothNoCoverage;
+          fullGlassSelect.disabled = comprehensiveNoCoverage;
+          additionalExpenseSelect.disabled = comprehensiveNoCoverage;
+          customizationsSelect.disabled = comprehensiveNoCoverage;
 
-          if (bothNoCoverage) {
-            loanLeaseGapSelect.value = "No Coverage";
-            lienLeaseSection.classList.add("hidden");
-            clearLienLeaseFields();
+          if (comprehensiveNoCoverage) {
+            fullGlassSelect.removeAttribute("required");
+            additionalExpenseSelect.removeAttribute("required");
+            customizationsSelect.removeAttribute("required");
+          } else {
+            fullGlassSelect.setAttribute("required", "required");
+            additionalExpenseSelect.setAttribute("required", "required");
+            customizationsSelect.setAttribute("required", "required");
           }
+
+          updateCustomLimitVisibility();
+        }
+
+        function updatePurchasePriceDateVisibility() {
+          const guaranteeVisible = !purchasePriceGuaranteeWrapper.classList.contains("hidden");
+          const guaranteeYes = purchasePriceGuaranteeSelect.value === "Yes";
+
+          if (guaranteeVisible && guaranteeYes) {
+            purchasePriceDateWrapper.classList.remove("hidden");
+            purchasePriceDateInput.setAttribute("required", "required");
+          } else {
+            purchasePriceDateWrapper.classList.add("hidden");
+            purchasePriceDateInput.value = "";
+            purchasePriceDateInput.removeAttribute("required");
+          }
+        }
+
+        function updatePurchasePriceGuaranteeVisibility() {
+          const hasDeductible =
+            compDeductible.value !== "No Coverage" ||
+            collisionDeductible.value !== "No Coverage";
+
+          const titleholderYes = originalTitleholderSelect.value === "Yes";
+
+          const showPurchasePriceGuarantee = hasDeductible && titleholderYes;
+
+          if (showPurchasePriceGuarantee) {
+            purchasePriceGuaranteeWrapper.classList.remove("hidden");
+            purchasePriceGuaranteeSelect.setAttribute("required", "required");
+          } else {
+            purchasePriceGuaranteeWrapper.classList.add("hidden");
+            purchasePriceGuaranteeSelect.value = "";
+            purchasePriceGuaranteeSelect.removeAttribute("required");
+          }
+
+          updatePurchasePriceDateVisibility();
         }
 
         function updateCoverageDependentUI() {
-          updateLoanLeaseGapState();
+          updateComprehensiveDependentFields();
           updateLienLeaseVisibility();
+          updatePurchasePriceGuaranteeVisibility();
         }
 
         radios.forEach((radio) => radio.addEventListener("change", syncRequestType));
-        syncRequestType();
 
-        if (lienLeaseTypeSelect) {
-          lienLeaseTypeSelect.addEventListener("change", syncLienLeaseType);
-          syncLienLeaseType();
-        }
-
-        customizationsSelect.addEventListener("change", () => {
-          if (customizationsSelect.value === "Custom Limit") {
-            customLimitWrapper.classList.remove("hidden");
-          } else {
-            customLimitWrapper.classList.add("hidden");
-            customLimitInput.value = "";
-          }
-        });
+        customizationsSelect.addEventListener("change", updateCustomLimitVisibility);
 
         compDeductible.addEventListener("change", updateCoverageDependentUI);
         collisionDeductible.addEventListener("change", updateCoverageDependentUI);
+        originalTitleholderSelect.addEventListener("change", updatePurchasePriceGuaranteeVisibility);
+        purchasePriceGuaranteeSelect.addEventListener("change", updatePurchasePriceDateVisibility);
+
         loanLeaseGapSelect.addEventListener("change", updateLienLeaseVisibility);
+
+        lienLeaseTypeSelect.addEventListener("change", syncLienLeaseType);
+
+        addRequiredAttributes();
+        syncRequestType();
         updateCoverageDependentUI();
+        syncLienLeaseType();
 
         const fieldData = [
-          { id: "email", label: "Email" },
+          { id: "email", label: "Email", type: "email" },
           { id: "00NU7000006IOzh", label: "Request Type" },
           { id: "00NU7000005zuX3", label: "Policy Number" },
-          { id: "00NU7000005zuLl", label: "Effective_Date" },
-          { radioGroupName: "Do_you_know_the_VIN_of_this_vehicle__c", label: "Do you know the VIN of the Old Vehicle?" },
+          { id: "00NU7000005zuLl", label: "Effective Date", type: "effectiveDate" },
           { id: "00NU700000616Sv", label: "VIN Number of Old Vehicle" },
           { radioGroupName: "Do_you_know_the_VIN_of_this_vehicle_2__c", label: "Do you know the VIN of the New Vehicle?" },
           { id: "00NU7000006Knh3", label: "VIN Number of New Vehicle" },
@@ -549,6 +710,8 @@
           { id: "00NU7000007qNcP", label: "Additional Expense" },
           { id: "00NU7000007qNkT", label: "Loan / Lease Gap" },
           { id: "00NU7000007qNu9", label: "Original Titleholder of Vehicle" },
+          { id: "00NU700000BsfFy", label: "Purchase Price Guarantee" },
+          { id: "00NUI000017TQhZ", label: "Purchase Price Date", type: "effectiveDate" },
           { id: "00NU7000007qNyz", label: "Limited Transport/Network Comp Driver" },
           { id: "00NU7000007qO2D", label: "Original Equipment Manufacturer Parts" },
           { id: "00NU7000007qO73", label: "Lien/Lease Type" },
@@ -563,123 +726,172 @@
           { id: "00NU7000007qTpt", label: "Zip Auto Owners 2" }
         ];
 
+        const requiredFields = [
+          { id: "email", label: "Email", type: "email" },
+          { radioGroupName: "requestTypeRadios", label: "Select the Request Type:" },
+          { id: "00NU7000005zuX3", label: "Policy Number" },
+          { id: "00NU7000005zuLl", label: "Effective Date (MM/DD/YYYY)", type: "date" },
+          { id: "00NU700000616Sv", label: "VIN Number of Old Vehicle" },
+          { radioGroupName: "Do_you_know_the_VIN_of_this_vehicle_2__c", label: "Do you know the VIN of the New Vehicle?" },
+          { id: "00NU7000006Knh3", label: "VIN Number of New Vehicle" },
+          { id: "00NU7000007qMA6", label: "Anti-Theft" },
+          { id: "00NU7000006NdwT", label: "Comprehensive Deductible" },
+          { id: "00NU7000006Ne7l", label: "Collision Deductible" },
+          { id: "00NU7000007qN69", label: "Full Glass" },
+          { id: "00NU7000007qNFp", label: "Customizations and Electronics" },
+          { id: "00NU7000007qNSj", label: "Road Trouble Service" },
+          { id: "00NU7000007qNcP", label: "Additional Expense" },
+          { id: "00NU7000007qNkT", label: "Loan / Lease Gap" },
+          { id: "00NU7000007qNu9", label: "Original Titleholder of Vehicle" },
+          { id: "00NU700000BsfFy", label: "Purchase Price Guarantee" },
+          { id: "00NUI000017TQhZ", label: "Purchase Price Date (MM/DD/YYYY)", type: "date" },
+          { id: "00NU7000007qNyz", label: "Limited Transport/Network Comp Driver" },
+          { id: "00NU7000007qO2D", label: "Original Equipment Manufacturer Parts" }
+        ];
+
+        const conditionalCustomLimitField = {
+          id: "00NU7000007qNKf",
+          label: "Custom Limit Value"
+        };
+
+        const conditionalLienLeaseFields = [
+          { id: "00NU7000007QpKb", label: "Lien/Lease Name" },
+          { id: "00NU7000007qU9F", label: "Lien/Lease Name Line 2" },
+          { id: "00NU7000007QpPR", label: "Lienholder Address 1" },
+          { id: "00NU7000007QpcL", label: "Lienholder City" },
+          { id: "00NU7000007lLwD", label: "License State AutoOwners" },
+          { id: "00NU7000007qTgD", label: "Zip Auto Owners 1" }
+        ];
+
         function formatEffectiveDate(value) {
-          const [m, d, y] = value.split("/");
+          const parts = value.split("/");
+          if (parts.length !== 3) return value;
+          const [m, d, y] = parts;
           return `${y}-${m}-${d}`;
         }
 
         function captureAllFormDataAsJSON() {
-  const formData = {};
-  const excludeFields = [
-    "oid", "OrgId",
-    "retURL", "ReturnURL",
-    "first_name", "FirstName",
-    "last_name", "LastName",
-    "status", "Status",
-    "phone", "Phone",
-    "lead_source", "LeadSource",
-    "delete_Action_Form__c", "delete_Action_Form",
-    "company", "Company",
-    "requestTypeRadios",
-    "Form_Captured_Data__c",
-    "Form_Missing_Data__c",
-    "All_Form_Data__c"
-  ];
+          const formData = {};
+          const excludeFields = [
+            "oid", "OrgId",
+            "retURL", "ReturnURL",
+            "first_name", "FirstName",
+            "last_name", "LastName",
+            "status", "Status",
+            "phone", "Phone",
+            "lead_source", "LeadSource",
+            "delete_Action_Form__c", "delete_Action_Form",
+            "company", "Company",
+            "requestTypeRadios"
+          ];
 
-  const formElements = form.querySelectorAll("input, textarea, select");
+          const formElements = form.querySelectorAll("input, textarea, select");
 
-  formElements.forEach((element) => {
-    if (!element.name) return;
-    if (excludeFields.includes(element.name) || excludeFields.includes(element.id)) return;
+          formElements.forEach((element) => {
+            if (
+              element.name &&
+              element.name !== "Form_Captured_Data__c" &&
+              element.name !== "Form_Missing_Data__c" &&
+              element.name !== "All_Form_Data__c"
+            ) {
+              let fieldName = element.name.replace(/__c$/, "");
 
-    let fieldName = element.name.replace(/__c$/, "");
+              const fieldMapping = {
+                email: "Email",
+                Policy_Number__c: "PolicyNumber",
+                Policy_Action__c: "PolicyAction",
+                Carrier__c: "Carrier",
+                Date__c: "Effective_Date"
+              };
 
-    const fieldMapping = {
-      email: "Email",
-      Policy_Number__c: "PolicyNumber",
-      Policy_Action__c: "PolicyAction",
-      Carrier__c: "Carrier",
-      Effective_Date__c: "Effective_Date"
-    };
+              fieldName = fieldMapping[fieldName] || fieldName;
 
-    fieldName = fieldMapping[fieldName] || fieldName;
+              if (
+                !excludeFields.includes(fieldName) &&
+                !excludeFields.includes(element.name)
+              ) {
+                if (element.disabled) return;
 
-    let value = element.value || "";
-    if (element.id === "00NU7000005zuLl" && value.trim()) {
-      value = formatEffectiveDate(value.trim());
-    }
+                let value = element.value || "";
 
-    formData[fieldName] = value;
-  });
+                if (
+                  (element.id === "00NU7000005zuLl" || element.id === "00NUI000017TQhZ") &&
+                  value.trim()
+                ) {
+                  value = formatEffectiveDate(value.trim());
+                }
 
-  return JSON.stringify(formData, null, 2);
-}
+                formData[fieldName] = value;
+              }
+            }
+          });
+
+          return JSON.stringify(formData, null, 2);
+        }
+
         function validateFields() {
           const missing = [];
 
-          const requiredFields = [
-            { id: "email", label: "Email", type: "email" },
-            { radioGroupName: "requestTypeRadios", label: "Select the Request Type:" },
-            { id: "00NU7000005zuX3", label: "Policy Number" },
-            { id: "00NU7000005zuLl", label: "Effective Date (MM/DD/YYYY)", type: "date" },
-            { radioGroupName: "Do_you_know_the_VIN_of_this_vehicle__c", label: "Do you know the VIN of the Old Vehicle?" },
-            { id: "00NU700000616Sv", label: "VIN Number of Old Vehicle" },
-            { radioGroupName: "Do_you_know_the_VIN_of_this_vehicle_2__c", label: "Do you know the VIN of the New Vehicle?" },
-            { id: "00NU7000006Knh3", label: "VIN Number of New Vehicle" },
-            { id: "00NU7000007qMA6", label: "Anti-Theft" },
-            { id: "00NU7000006NdwT", label: "Comprehensive Deductible" },
-            { id: "00NU7000006Ne7l", label: "Collision Deductible" },
-            { id: "00NU7000007qN69", label: "Full Glass" },
-            { id: "00NU7000007qNFp", label: "Customizations and Electronics" },
-            { id: "00NU7000007qNSj", label: "Road Trouble Service" },
-            { id: "00NU7000007qNcP", label: "Additional Expense" },
-            { id: "00NU7000007qNkT", label: "Loan / Lease Gap" },
-            { id: "00NU7000007qNu9", label: "Original Titleholder of Vehicle" },
-            { id: "00NU7000007qNyz", label: "Limited Transport/Network Comp Driver" },
-            { id: "00NU7000007qO2D", label: "Original Equipment Manufacturer Parts" }
-          ];
+          if (
+            customizationsSelect.value !== "Custom Limit" ||
+            customizationsSelect.disabled
+          ) {
+            customLimitInput.value = "";
+          }
 
           requiredFields.forEach((field) => {
             if (field.radioGroupName) {
               const radios = document.querySelectorAll(`input[name="${field.radioGroupName}"]`);
-              if (![...radios].some((r) => r.checked)) missing.push(field.label);
+              const checked = [...radios].some((r) => r.checked);
+              if (!checked) missing.push(field.label);
               return;
             }
+
             const el = document.getElementById(field.id);
-            if (!el) return;
+            if (!el || el.disabled) return;
+
+            if (
+              purchasePriceGuaranteeWrapper.classList.contains("hidden") &&
+              purchasePriceGuaranteeWrapper.contains(el)
+            ) {
+              return;
+            }
+
+            if (
+              purchasePriceDateWrapper.classList.contains("hidden") &&
+              purchasePriceDateWrapper.contains(el)
+            ) {
+              return;
+            }
+
             if (field.type === "email") {
               if (!el.value.trim() || !el.checkValidity()) missing.push(field.label);
             } else if (field.type === "date") {
               const val = el.value.trim();
-              const dateRegex = /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/(1[9][0-9][0-9]|20[0-9][0-9])$/;
+              const dateRegex =
+                /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/(1[0-9]{3}|2[0-9]{3}|30[0-9]{2})$/;
+
               if (!val || !dateRegex.test(val)) missing.push(field.label);
-            } else if (!el.value.trim()) {
-              missing.push(field.label);
+            } else {
+              if (!el.value.trim()) missing.push(field.label);
             }
           });
 
-          if (customizationsSelect.value === "Custom Limit" && !customLimitInput.value.trim()) {
-            missing.push("Custom Limit Value");
+          if (
+            customizationsSelect.value === "Custom Limit" &&
+            !customizationsSelect.disabled &&
+            !customLimitInput.value.trim()
+          ) {
+            missing.push(conditionalCustomLimitField.label);
           }
 
-          const bothNoCoverage =
-            compDeductible.value === "No Coverage" &&
-            collisionDeductible.value === "No Coverage";
-
           const showLienLease =
-            !bothNoCoverage &&
+            compDeductible.value !== "No Coverage" &&
             ["No Coverage", "Loan Gap", "Lease Gap"].includes(loanLeaseGapSelect.value) &&
             !lienLeaseSection.classList.contains("hidden");
 
           if (showLienLease) {
-            [
-              { id: "00NU7000007QpKb", label: "Lien/Lease Name" },
-              { id: "00NU7000007qU9F", label: "Lien/Lease Name Line 2" },
-              { id: "00NU7000007QpPR", label: "Address" },
-              { id: "00NU7000007QpcL", label: "City" },
-              { id: "00NU7000007lLwD", label: "State" },
-              { id: "00NU7000007qTgD", label: "Zip" }
-            ].forEach((field) => {
+            conditionalLienLeaseFields.forEach((field) => {
               const el = document.getElementById(field.id);
               if (el && !el.value.trim()) missing.push(field.label);
             });
@@ -687,92 +899,119 @@
 
           return missing;
         }
-        
+
         function captureFormAudit() {
-  const captured = [];
-  const missing = [];
+          const captured = [];
+          const missing = [];
+          const optionalFields = [
+            "00NU7000007rAur",
+            "00NU7000007QpUH",
+            "00NU7000007qTpt"
+          ];
 
-  const optionalFields = [
-    "00NU7000007rAur",
-    "00NU7000007QpUH",
-    "00NU7000007qTpt"
-  ];
+          fieldData.forEach((field) => {
+            if (field.radioGroupName) {
+              const radios = document.querySelectorAll(`input[name="${field.radioGroupName}"]`);
+              const checked = Array.from(radios).find((r) => r.checked);
 
-  fieldData.forEach((field) => {
-    const el = document.getElementById(field.id);
-    if (!el) return;
+              if (checked) {
+                captured.push(`${field.label} = ${checked.value}`);
+              } else {
+                missing.push(field.label);
+              }
 
-    if (
-      customLimitWrapper &&
-      customLimitWrapper.classList.contains("hidden") &&
-      customLimitWrapper.contains(el)
-    ) {
-      return;
-    }
+              return;
+            }
 
-    if (
-      lienLeaseSection &&
-      lienLeaseSection.classList.contains("hidden") &&
-      lienLeaseSection.contains(el)
-    ) {
-      return;
-    }
+            const el = document.getElementById(field.id);
+            if (!el) return;
 
-    if (optionalFields.includes(field.id) && !el.value.trim()) {
-      return;
-    }
+            if (optionalFields.includes(field.id) && !el.value.trim()) return;
 
-    if (field.radioGroupName) {
-      const radios = document.querySelectorAll(`input[name="${field.radioGroupName}"]`);
-      const checked = Array.from(radios).find(r => r.checked);
-      if (checked) captured.push(`${field.label} = ${checked.value}`);
-      else missing.push(field.label);
-      return;
-    }
+            if (
+              lienLeaseSection.classList.contains("hidden") &&
+              lienLeaseSection.contains(el)
+            ) {
+              return;
+            }
 
-    if (el.value && el.value.trim()) {
-      captured.push(`${field.label} = ${el.value.trim()}`);
-    } else {
-      missing.push(field.label);
-    }
-  });
+            if (
+              customLimitWrapper.classList.contains("hidden") &&
+              customLimitWrapper.contains(el)
+            ) {
+              return;
+            }
 
-  const capturedField = ensureHiddenField("Form_Captured_Data__c", "Form_Captured_Data__c");
-  const missingField = ensureHiddenField("Form_Missing_Data__c", "Form_Missing_Data__c");
+            if (
+              purchasePriceGuaranteeWrapper.classList.contains("hidden") &&
+              purchasePriceGuaranteeWrapper.contains(el)
+            ) {
+              return;
+            }
 
-  capturedField.value = captured.join("\n");
-  missingField.value = missing.join("\n");
-}
-        
-        function ensureHiddenField(id, name) {
-  let field = document.getElementById(id);
-  if (!field) {
-    field = document.createElement("input");
-    field.type = "hidden";
-    field.id = id;
-    field.name = name;
-    form.appendChild(field);
-  }
-  return field;
-}
-        
+            if (
+              purchasePriceDateWrapper.classList.contains("hidden") &&
+              purchasePriceDateWrapper.contains(el)
+            ) {
+              return;
+            }
+
+            if (el.disabled) return;
+
+            if (el.value && el.value.trim()) {
+              captured.push(`${field.label} = ${el.value.trim()}`);
+            } else {
+              missing.push(field.label);
+            }
+          });
+
+          let capturedField = document.getElementById("Form_Captured_Data__c");
+          let missingField = document.getElementById("Form_Missing_Data__c");
+
+          if (!capturedField) {
+            capturedField = document.createElement("input");
+            capturedField.type = "hidden";
+            capturedField.name = "Form_Captured_Data__c";
+            capturedField.id = "Form_Captured_Data__c";
+            form.appendChild(capturedField);
+          }
+
+          if (!missingField) {
+            missingField = document.createElement("input");
+            missingField.type = "hidden";
+            missingField.name = "Form_Missing_Data__c";
+            missingField.id = "Form_Missing_Data__c";
+            form.appendChild(missingField);
+          }
+
+          capturedField.value = captured.join("\n");
+          missingField.value = missing.join("\n");
+        }
+
         reviewBtn.addEventListener("click", () => {
           const missing = validateFields();
           allFormDataTextarea.value = captureAllFormDataAsJSON();
-          dialogTitle.textContent = missing.length
-            ? "Below Mandatory Fields are missing and the Team will contact you shortly."
-            : "All mandatory fields are completed. Ready to submit your request?";
-          missingFieldsList.innerHTML = missing.map((f) => `<li>${f}</li>`).join("");
+
+          if (missing.length) {
+            dialogTitle.textContent =
+              "Below Mandatory Fields are missing and the Team will contact you shortly.";
+            missingFieldsList.innerHTML = missing.map((f) => `<li>${f}</li>`).join("");
+          } else {
+            dialogTitle.textContent =
+              "All mandatory fields are completed. Ready to submit your request?";
+            missingFieldsList.innerHTML = "";
+          }
+
           dialog.classList.remove("hidden");
         });
 
         editBtn.addEventListener("click", () => dialog.classList.add("hidden"));
+
         proceedBtn.addEventListener("click", () => {
-        syncLienLeaseType();
-        captureFormAudit();
-        allFormDataTextarea.value = captureAllFormDataAsJSON();
-        dialog.classList.add("hidden");
-        form.submit();
+          syncLienLeaseType();
+          captureFormAudit();
+          dialog.classList.add("hidden");
+          form.submit();
         });
 
         window.addEventListener("click", (e) => {
@@ -780,7 +1019,9 @@
         });
 
         window.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && !dialog.classList.contains("hidden")) dialog.classList.add("hidden");
+          if (e.key === "Escape" && !dialog.classList.contains("hidden")) {
+            dialog.classList.add("hidden");
+          }
         });
       });
     </script>
