@@ -25,7 +25,7 @@
       id="mainForm"
       action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00D4x000006s8rs"
       method="POST"
-      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-xl space-y-8 relative"
+      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-4xl space-y-8"
       autocomplete="off"
       novalidate
     >
@@ -223,7 +223,7 @@
 
            </select>
          </div>
-         <div class="flex-1">
+         <div class="flex-1" id="occupationWrapper">
            <label for="occupation" class="block text-sm font-medium text-gray-700">
              Occupation<span class="star">*</span>
            </label>
@@ -233,203 +233,46 @@
              class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
            >
              <option value="">--Select--</option>
-             <!-- values to be added later -->
-              <option value="Account Executive">Account Executive</option>
-<option value="Accountant/Auditor">Accountant/Auditor</option>
-<option value="Activity Assistant">Activity Assistant</option>
-<option value="Actor">Actor</option>
-<option value="Actuary">Actuary</option>
-<option value="Admin. Assistant">Admin. Assistant</option>
-<option value="Administrators">Administrators</option>
-<option value="Ag Inspector">Ag Inspector</option>
-<option value="Agent / Broker">Agent / Broker</option>
-<option value="Air Traffic Control">Air Traffic Control</option>
-<option value="Airport Operations">Airport Operations</option>
-<option value="Analyst">Analyst</option>
-<option value="Analyst Broker">Analyst Broker</option>
-<option value="Animal Control">Animal Control</option>
-<option value="Arborist">Arborist</option>
-<option value="Architect">Architect</option>
-<option value="Artist">Artist</option>
-<option value="Assistant-Medical">Assistant-Medical</option>
-<option value="Athlete">Athlete</option>
-<option value="Attorney">Attorney</option>
-<option value="Author/Writer">Author/Writer</option>
-<option value="Bailiff">Bailiff</option>
-<option value="Baker">Baker</option>
-<option value="Barber">Barber</option>
-<option value="Bartender">Bartender</option>
-<option value="Bellhop">Bellhop</option>
-<option value="Bellhop / Porter">Bellhop / Porter</option>
-<option value="Boiler Operator">Boiler Operator</option>
-<option value="Bookkeeper">Bookkeeper</option>
-<option value="Branch Manager">Branch Manager</option>
-<option value="Bricklayer / Mason">Bricklayer / Mason</option>
-<option value="Broadcaster">Broadcaster</option>
-<option value="Bus Person">Bus Person</option>
-<option value="Camp Counselor">Camp Counselor</option>
-<option value="Caregiver">Caregiver</option>
-<option value="Carpenter">Carpenter</option>
-<option value="Carpet Installer">Carpet Installer</option>
-<option value="Chef">Chef</option>
-<option value="Claim Rep/Adjuster">Claim Rep/Adjuster</option>
-<option value="Clergy">Clergy</option>
-<option value="Clerk">Clerk</option>
-<option value="Clerk-Office">Clerk-Office</option>
-<option value="Coach">Coach</option>
-<option value="Collections">Collections</option>
-<option value="Composer/Director">Composer/Director</option>
-<option value="Computer Repair">Computer Repair</option>
-<option value="Concierge">Concierge</option>
-<option value="Concrete Worker">Concrete Worker</option>
-<option value="Construction-P.M.">Construction-P.M.</option>
-<option value="Consultant">Consultant</option>
-<option value="Cook-Fast Food">Cook-Fast Food</option>
-<option value="Cook-Restaurant">Cook-Restaurant</option>
-<option value="Correction Officer">Correction Officer</option>
-<option value="Counselor">Counselor</option>
-<option value="Crane Loader">Crane Loader</option>
-<option value="Crane Operator">Crane Operator</option>
-<option value="CSR / Teller">CSR / Teller</option>
-<option value="Cust. Service Rep.">Cust. Service Rep.</option>
-<option value="Custodian/Janitor">Custodian/Janitor</option>
-<option value="Dancer">Dancer</option>
-<option value="Dental Hygienist">Dental Hygienist</option>
-<option value="Dentist">Dentist</option>
-<option value="Deputy Sheriff">Deputy Sheriff</option>
-<option value="Designer">Designer</option>
-<option value="Desk Clerk">Desk Clerk</option>
-<option value="Dishwasher">Dishwasher</option>
-<option value="Dispatcher">Dispatcher</option>
-<option value="Doctor">Doctor</option>
-<option value="Drafter">Drafter</option>
-<option value="Driver-Bus">Driver-Bus</option>
-<option value="Driver-Limo">Driver-Limo</option>
-<option value="Dry Cleaner">Dry Cleaner</option>
-<option value="Editor">Editor</option>
-<option value="Electrician">Electrician</option>
-<option value="Electrician-Lineman">Electrician-Lineman</option>
-<option value="Engineer">Engineer</option>
-<option value="Engineer-Hardware">Engineer-Hardware</option>
-<option value="Engineer-Software">Engineer-Software</option>
-<option value="Equipment Operator">Equipment Operator</option>
-<option value="Examiner">Examiner</option>
-<option value="Inspector">Inspector</option>
-<option value="Investment Banker">Investment Banker</option>
-<option value="Investor">Investor</option>
-<option value="Journalist/Reporter">Journalist/Reporter</option>
-<option value="Judge">Judge</option>
-<option value="Laborer / Worker">Laborer / Worker</option>
-<option value="Landscaping">Landscaping</option>
-<option value="Legislator">Legislator</option>
-<option value="Librarian/Curator">Librarian/Curator</option>
-<option value="Lifeguard">Lifeguard</option>
-<option value="Loan Processor">Loan Processor</option>
-<option value="Logger">Logger</option>
-<option value="Maintenance">Maintenance</option>
-<option value="Manager">Manager</option>
-<option value="Manicurist">Manicurist</option>
-<option value="Marketing Mngr.">Marketing Mngr.</option>
-<option value="Masseuse">Masseuse</option>
-<option value="Mathematician">Mathematician</option>
-<option value="Metalworker">Metalworker</option>
-<option value="Meter Reader">Meter Reader</option>
-<option value="Military-Air Force">Military-Air Force</option>
-<option value="Military-Army">Military-Army</option>
-<option value="Military-Marines">Military-Marines</option>
-<option value="Military-Navy">Military-Navy</option>
-<option value="Military-Other">Military-Other</option>
-<option value="Military-USCG">Military-USCG</option>
-<option value="Millworker">Millworker</option>
-<option value="Miner">Miner</option>
-<option value="Mngr. Systems">Mngr. Systems</option>
-<option value="Mngr.-Credit/Loan">Mngr.-Credit/Loan</option>
-<option value="Mngr.-Finance">Mngr.-Finance</option>
-<option value="Mngr.-H.R./P.R.">Mngr.-H.R./P.R.</option>
-<option value="Mngr.-Property">Mngr.-Property</option>
-<option value="Mngr.-Retail Sales">Mngr.-Retail Sales</option>
-<option value="Mngr.-Sales Other">Mngr.-Sales Other</option>
-<option value="Musician / Singer">Musician / Singer</option>
-<option value="Nanny / Child Care">Nanny / Child Care</option>
-<option value="Network Admin.">Network Admin.</option>
-<option value="Nurse-CNA">Nurse-CNA</option>
-<option value="Nurse-LN">Nurse-LN</option>
-<option value="Nurse-RN">Nurse-RN</option>
-<option value="Optometrist">Optometrist</option>
-<option value="Painter">Painter</option>
-<option value="Paralegal">Paralegal</option>
-<option value="Park Ranger">Park Ranger</option>
-<option value="Parking Lot Attend.">Parking Lot Attend.</option>
-<option value="Pilot/Cptn./Crew">Pilot/Cptn./Crew</option>
-<option value="Planner">Planner</option>
-<option value="Plaster/Drywall">Plaster/Drywall</option>
-<option value="Plumber">Plumber</option>
-<option value="Police Chief">Police Chief</option>
-<option value="Police Detective">Police Detective</option>
-<option value="Police Officer">Police Officer</option>
-<option value="Postmaster">Postmaster</option>
-<option value="Producer">Producer</option>
-<option value="Production Crew">Production Crew</option>
-<option value="Programmer">Programmer</option>
-<option value="Project Engineer">Project Engineer</option>
-<option value="Prvt. Investigator">Prvt. Investigator</option>
-<option value="Railroad Worker">Railroad Worker</option>
-<option value="Ranger">Ranger</option>
-<option value="Realtor">Realtor</option>
-<option value="Receptionist">Receptionist</option>
-<option value="Researcher">Researcher</option>
-<option value="Roofer">Roofer</option>
-<option value="Route/Vendor">Route/Vendor</option>
-<option value="Sales - Retail">Sales - Retail</option>
-<option value="Sales-Counter">Sales-Counter</option>
-<option value="Sales-Mfg. Rep">Sales-Mfg. Rep</option>
-<option value="Scientist">Scientist</option>
-<option value="Security Guard">Security Guard</option>
-<option value="Sheriff">Sheriff</option>
-<option value="Social Worker">Social Worker</option>
-<option value="Sports Media">Sports Media</option>
-<option value="Superintendent">Superintendent</option>
-<option value="Supervisor">Supervisor</option>
-<option value="Support Technician">Support Technician</option>
-<option value="Surveyor/Mapmaker">Surveyor/Mapmaker</option>
-<option value="Teacher-Other">Teacher-Other</option>
-<option value="Teacher-Spec. Ed.">Teacher-Spec. Ed.</option>
-<option value="Teaching Assistant">Teaching Assistant</option>
-<option value="Technician">Technician</option>
-<option value="Therapist">Therapist</option>
-<option value="Ticket Agent">Ticket Agent</option>
-<option value="Ticket Sales/Usher">Ticket Sales/Usher</option>
-<option value="Trainer/Instructor">Trainer/Instructor</option>
-<option value="Travel Agent">Travel Agent</option>
-<option value="Umpire/Referee">Umpire/Referee</option>
-<option value="Undergraduate">Undergraduate</option>
-<option value="Underwriter">Underwriter</option>
-<option value="Veterinarian">Veterinarian</option>
-<option value="Waiter / Waitress">Waiter / Waitress</option>
-<option value="Other">Other</option>
-<option value="Executive">Executive</option>
-<option value="Farm Owner/Worker">Farm Owner/Worker</option>
-<option value="Financial Advisor">Financial Advisor</option>
-<option value="Fire Chief">Fire Chief</option>
-<option value="Firefighter">Firefighter</option>
-<option value="Fisherman">Fisherman</option>
-<option value="Food Production">Food Production</option>
-<option value="Funeral Director">Funeral Director</option>
-<option value="Gaming Officer">Gaming Officer</option>
-<option value="Graduate Student">Graduate Student</option>
-<option value="Hair Stylist">Hair Stylist</option>
-<option value="Handyman">Handyman</option>
-<option value="High School">High School</option>
-<option value="Highway Patrol">Highway Patrol</option>
-<option value="Hospice Volunteers">Hospice Volunteers</option>
-<option value="Host / Maitre d'">Host / Maitre d'</option>
-<option value="Housekeeper">Housekeeper</option>
-<option value="Housekeeper / Maid">Housekeeper / Maid</option>
-<option value="HVAC Repair">HVAC Repair</option>
-<option value="HVAC Technician">HVAC Technician</option>
-
            </select>
          </div>
+        </div>
+
+        <!-- Other Occupation - HIDDEN BY DEFAULT -->
+        <div id="otherOccupationField" class="mb-3 hidden">
+          <label for="00NU700000C7cRX" class="block text-sm font-medium text-gray-700">
+            Other Occupation<span class="star">*</span>
+          </label>
+          <input
+            id="00NU700000C7cRX"
+            name="Other_Occupation__c"
+            maxlength="50"
+            size="20"
+            type="text"
+            class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Work From Home - HIDDEN BY DEFAULT -->
+        <div id="wfhField" class="mb-3 hidden">
+          <label for="00NU700000C7jPh" class="block text-sm font-medium text-gray-700">
+            Do you work from Home?<span class="star">*</span>
+          </label>
+          <select
+            id="00NU700000C7jPh"
+            name="Is_this_request_for_Work_From_Home__c"
+            title="Is this request for Work From Home ?"
+            class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+          >
+            <option value="">--None--</option>
+            <option value="Y">Y</option>
+            <option value="N">N</option>
+          </select>
+        </div>
+
+        <!-- Work From Home / Homemaker disclaimer -->
+        <div id="wfhDisclaimer" class="mb-3 hidden p-3 text-sm bg-yellow-50 border border-yellow-300 text-yellow-800 rounded-lg">
+          Please Note: When selected, the vehicle usage will automatically be set to Pleasure, with 0 miles for commuting to work or school.
         </div>
 
         <!-- City of Employment - HIDDEN BY DEFAULT -->
@@ -629,23 +472,18 @@
 
       <!-- Hidden Salesforce fields -->
       <input type="hidden" name="oid" value="00D4x000006s8rs" />
- <!-- <input type="hidden" name="recordType" id="recordType" value="012U7000003Ie5JIAS" />-->
       <input type="hidden" name="retURL" value="https://bennettandporter.com/" />
-      <input type="hidden" name="first_name" value="Add Driver Test AutoOwners New" />
-      <input type="hidden" name="last_name" value="Test Demo" />
+      <input type="hidden" name="first_name" value="Auto Owners" />
+      <input type="hidden" name="last_name" value="Add Driver" />
       <input type="hidden" name="status" value="New" />
       <input type="hidden" name="phone" value="28436836129" />
       <input type="hidden" name="lead_source" value="Web Form" />
-      <input type="hidden" name="company" value="Test Company" />
-      <input type="hidden" name="Debug_Notes__c" value="AutoOwners Test: 2025-06-27 07:21AM" />
+      <input type="hidden" name="company" value="Auto Owners" />
       <input type="hidden" name="delete_Action_Form__c" value="1" />
       <input type="hidden" id="formDataJson" name="Form_Captured_Data__c" value="" />
       <input type="hidden" id="missingFormData" name="Form_Missing_Data__c" value="" />
                      <input type="hidden" name="Carrier__c" value ="Auto Owners">
                      <input type="hidden" id="allFormData" name="All_Form_Data__c" value="" />
-                  <!--   <input type="hidden" name="debug" value=1>                              
-<input type="hidden" name="debugEmail" value="annie.rawal@caeliusconsulting.com">-->
-
       <!-- Submit button -->
       <div class="flex justify-end mt-6">
        <button
@@ -716,21 +554,455 @@ const goodStudentNote = document.getElementById('goodStudentNote');
 
         
 
+        const occupationWrapper = document.getElementById("occupationWrapper");
+        const occupationSelect = document.getElementById("occupation");
+        const businessIndustrySelect = document.getElementById("businessIndustry");
+        const otherOccupationField = document.getElementById("otherOccupationField");
+        const otherOccupationInput = document.getElementById("00NU700000C7cRX");
+
+        // Values keep their exact trailing spaces (they are sent to Salesforce as-is)
+        const ALL_OCCUPATIONS = ["Account Executive", "Accountant/Auditor", "Activity Assistant", "Actor", "Actuary", "Admin. Assistant", "Administrators", "Ag Inspector", "Agent / Broker", "Air Traffic Control", "Airport Operations", "Analyst", "Analyst Broker", "Animal Control", "Arborist", "Architect", "Artist", "Assistant-Medical", "Athlete", "Attorney", "Author/Writer", "Bailiff", "Baker", "Barber", "Bartender", "Bellhop", "Bellhop / Porter", "Boiler Operator", "Bookkeeper", "Branch Manager", "Bricklayer / Mason", "Broadcaster", "Bus Person", "Camp Counselor", "Caregiver", "Carpenter", "Carpet Installer", "Chef", "Claim Rep/Adjuster", "Clergy", "Clerk", "Clerk-Office", "Coach", "Collections", "Composer/Director", "Computer Repair", "Concierge", "Concrete Worker", "Construction-P.M.", "Consultant", "Cook-Fast Food", "Cook-Restaurant", "Correction Officer", "Counselor", "Crane Loader", "Crane Operator", "CSR / Teller", "Cust. Service Rep.", "Custodian/Janitor", "Dancer", "Dental Hygienist", "Dentist", "Deputy Sheriff", "Designer", "Desk Clerk", "Dishwasher", "Dispatcher", "Doctor", "Drafter", "Driver-Bus", "Driver-Limo", "Dry Cleaner", "Editor", "Electrician", "Electrician-Lineman", "Engineer", "Engineer-Hardware", "Engineer-Software", "Equipment Operator", "Examiner", "Executive", "Farm Owner/Worker", "Financial Advisor", "Fire Chief", "Firefighter", "Fisherman", "Food Production", "Funeral Director", "Gaming Officer", "Graduate Student", "Hair Stylist", "Handyman", "High School", "Highway Patrol", "Hospice Volunteers", "Host / Maitre d'", "Housekeeper", "Housekeeper / Maid", "HVAC Repair", "HVAC Technician", "Inspector", "Investment Banker", "Investor", "Journalist/Reporter", "Judge", "Laborer / Worker", "Landscaping", "Legislator", "Librarian/Curator", "Lifeguard ", "Loan Processor", "Logger", "Maintenance", "Manager", "Manicurist", "Marketing Mngr.", "Masseuse", "Mathematician", "Metalworker", "Meter Reader", "Military-Air Force", "Military-Army", "Military-Marines", "Military-Navy", "Military-Other", "Military-USCG", "Millworker", "Miner", "Mngr. Systems", "Mngr.-Credit/Loan", "Mngr.-Finance", "Mngr.-H.R./P.R.", "Mngr.-Property", "Mngr.-Retail Sales", "Mngr.-Sales Other", "Musician / Singer", "Nanny / Child Care", "Network Admin.", "Nurse-CNA", "Nurse-LN", "Nurse-RN", "Optometrist", "Painter", "Paralegal", "Park Ranger", "Parking Lot Attend.", "Pilot/Cptn./Crew", "Planner", "Plaster/Drywall", "Plumber", "Police Chief", "Police Detective", "Police Officer", "Postmaster", "Producer", "Production Crew", "Programmer", "Project Engineer", "Prvt. Investigator", "Railroad Worker", "Ranger", "Realtor", "Receptionist", "Researcher", "Roofer", "Route/Vendor", "Sales - Retail", "Sales-Counter", "Sales-Mfg. Rep", "Scientist", "Security Guard", "Sheriff", "Social Worker", "Sports Media", "Superintendent", "Supervisor", "Support Technician", "Surveyor/Mapmaker", "Teacher-Other", "Teacher-Spec. Ed.", "Teaching Assistant", "Technician", "Therapist", "Ticket Agent", "Ticket Sales/Usher", "Trainer/Instructor", "Travel Agent", "Umpire/Referee", "Undergraduate", "Underwriter", "Veterinarian", "Waiter / Waitress", "Other"];
+
+        const INDUSTRY_CONFIG = {
+  "Student": {
+    "occupations": [
+      "High School",
+      "Undergraduate",
+      "Graduate Student",
+      "Other"
+    ],
+    "otherMaxLength": 30
+  },
+  "Agriculture / Forestry / Fishing": {
+    "occupations": [
+      "Ag Inspector",
+      "Arborist",
+      "Clerk",
+      "Equipment Operator",
+      "Farm Owner/Worker",
+      "Fisherman",
+      "Logger",
+      "Millworker",
+      "Ranger",
+      "Supervisor",
+      "Other"
+    ]
+  },
+  "Art / Design / Media": {
+    "occupations": [
+      "Actor",
+      "Admin. Assistant",
+      "Artist",
+      "Author/Writer",
+      "Broadcaster",
+      "Clerk",
+      "Composer/Director",
+      "Dancer",
+      "Designer",
+      "Editor",
+      "Journalist/Reporter",
+      "Musician / Singer",
+      "Producer",
+      "Production Crew",
+      "Receptionist",
+      "Ticket Sales/Usher",
+      "Other"
+    ]
+  },
+  "Banking / Finance / Real Estate": {
+    "occupations": [
+      "Accountant/Auditor",
+      "Admin. Assistant",
+      "Analyst Broker",
+      "Bookkeeper",
+      "Branch Manager",
+      "Clerk",
+      "Collections",
+      "Consultant",
+      "CSR / Teller ",
+      "Executive",
+      "Financial Advisor",
+      "Investment Banker",
+      "Investor",
+      "Loan Processor",
+      "Mngr.-Credit/Loan",
+      "Mngr.-Property",
+      "Realtor",
+      "Receptionist",
+      "Other"
+    ]
+  },
+  "Business / Sales / Office": {
+    "occupations": [
+      "Account Executive",
+      "Admin. Assistant",
+      "Clerk-Office",
+      "Cust. Service Rep.",
+      "Executive",
+      "Marketing Mngr.",
+      "Mngr.-Finance",
+      "Mngr.-H.R./P.R.",
+      "Mngr.-Retail Sales",
+      "Mngr.-Sales Other",
+      "Receptionist",
+      "Route/Vendor",
+      "Sales - Retail",
+      "Sales-Counter",
+      "Sales-Mfg. Rep",
+      "Other"
+    ]
+  },
+  "Construction / Energy / Trades": {
+    "occupations": [
+      "Boiler Operator",
+      "Bricklayer / Mason",
+      "Carpenter",
+      "Carpet Installer",
+      "Concrete Worker",
+      "Construction-P.M.",
+      "Crane Operator",
+      "Electrician-Lineman",
+      "HVAC Technician",
+      "Inspector",
+      "Laborer / Worker",
+      "Metalworker",
+      "Miner",
+      "Painter",
+      "Plaster/Drywall",
+      "Plumber",
+      "Roofer",
+      "Other"
+    ]
+  },
+  "Education / Library": {
+    "occupations": [
+      "Admin. Assistant",
+      "Administrators",
+      "Clerk",
+      "Counselor",
+      "Librarian/Curator ",
+      "Receptionist",
+      "Superintendent",
+      "Teacher-Other",
+      "Teacher-Spec. Ed.",
+      "Teaching Assistant",
+      "Other"
+    ]
+  },
+  "Engineer / Architect / Science / Math": {
+    "occupations": [
+      "Actuary ",
+      "Admin. Assistant",
+      "Architect",
+      "Clerk",
+      "Drafter",
+      "Engineer",
+      "Mathematician",
+      "Project Engineer",
+      "Receptionist",
+      "Researcher",
+      "Scientist",
+      "Surveyor/Mapmaker",
+      "Technician",
+      "Other"
+    ]
+  },
+  "Government": {
+    "occupations": [
+      "Admin. Assistant",
+      "Analyst",
+      "Attorney",
+      "Clerk",
+      "Computer Repair",
+      "Legislator",
+      "Meter Reader",
+      "Park Ranger",
+      "Planner",
+      "Postmaster",
+      "Receptionist",
+      "Support Technician",
+      "Other"
+    ]
+  },
+  "Information / Technology": {
+    "occupations": [
+      "Admin. Assistant",
+      "Analyst ",
+      "Computer Repair",
+      "Engineer-Hardware",
+      "Engineer-Software",
+      "Executive",
+      "Mngr. Systems",
+      "Network Admin.",
+      "Programmer",
+      "Receptionist",
+      "Support Technician",
+      "Other"
+    ]
+  },
+  "Insurance": {
+    "occupations": [
+      "Accountant/Auditor",
+      "Actuary ",
+      "Admin. Assistant",
+      "Agent / Broker",
+      "Attorney",
+      "Claim Rep/Adjuster",
+      "Clerk",
+      "Cust. Service Rep.",
+      "Executive",
+      "Receptionist",
+      "Underwriter",
+      "Other"
+    ]
+  },
+  "Legal / Law Enforcement / Security": {
+    "occupations": [
+      "Animal Control",
+      "Attorney",
+      "Bailiff",
+      "Correction Officer",
+      "Deputy Sheriff",
+      "Examiner",
+      "Fire Chief",
+      "Firefighter",
+      "Gaming Officer",
+      "Highway Patrol",
+      "Judge",
+      "Paralegal",
+      "Police Chief",
+      "Police Detective",
+      "Police Officer",
+      "Prvt. Investigator",
+      "Security Guard",
+      "Sheriff",
+      "Other"
+    ]
+  },
+  "Maintenance / Repair / Housekeeping": {
+    "occupations": [
+      "Custodian/Janitor ",
+      "Electrician",
+      "Handyman ",
+      "Housekeeper / Maid",
+      "HVAC Repair",
+      "Landscaping",
+      "Maintenance",
+      "Other"
+    ]
+  },
+  "Medical / Social Science / Religion": {
+    "occupations": [
+      "Admin. Assistant",
+      "Assistant-Medical ",
+      "Clergy ",
+      "Clerk",
+      "Dental Hygienist",
+      "Dentist",
+      "Doctor",
+      "Funeral Director",
+      "Hospice Volunteers",
+      "Nurse-CNA",
+      "Nurse-LN",
+      "Nurse-RN",
+      "Optometrist",
+      "Receptionist",
+      "Social Worker",
+      "Technician",
+      "Therapist",
+      "Veterinarian",
+      "Other"
+    ]
+  },
+  "Personal Care / Service": {
+    "occupations": [
+      "Barber",
+      "Caregiver",
+      "Dry Cleaner",
+      "Hair Stylist",
+      "Housekeeper",
+      "Manicurist",
+      "Masseuse",
+      "Nanny / Child Care",
+      "Other"
+    ]
+  },
+  "Restaurant / Hotel": {
+    "occupations": [
+      "Baker",
+      "Bartender",
+      "Bellhop",
+      "Bus Person",
+      "Chef",
+      "Concierge",
+      "Cook-Fast Food",
+      "Cook-Restaurant",
+      "Desk Clerk",
+      "Dishwasher",
+      "Food Production",
+      "Host / Maitre d'",
+      "Housekeeper / Maid ",
+      "Manager",
+      "Waiter / Waitress",
+      "Other"
+    ]
+  },
+  "Sports / Recreation": {
+    "occupations": [
+      "Activity Assistant",
+      "Admin. Assistant",
+      "Athlete",
+      "Camp Counselor",
+      "Clerk",
+      "Coach",
+      "Lifeguard",
+      "Park Ranger",
+      "Receptionist",
+      "Sports Media",
+      "Trainer/Instructor",
+      "Umpire/Referee",
+      "Other"
+    ]
+  },
+  "Travel / Transportation / Warehousing": {
+    "occupations": [
+      "Admin. Assistant",
+      "Air Traffic Control",
+      "Airport Operations",
+      "Bellhop / Porter",
+      "Clerk",
+      "Crane Loader",
+      "Dispatcher",
+      "Driver-Bus",
+      "Driver-Limo",
+      "Parking Lot Attend.",
+      "Pilot/Cptn./Crew",
+      "Railroad Worker",
+      "Receptionist",
+      "Ticket Agent",
+      "Travel Agent",
+      "Other"
+    ]
+  },
+  "Military": {
+    "occupations": [
+      "Military-Air Force",
+      "Military-Army",
+      "Military-Marines ",
+      "Military-Navy",
+      "Military-Other",
+      "Military-USCG"
+    ]
+  },
+  "Homemaker": {
+    "hideOccupation": true,
+    "hideCity": true
+  },
+  "Other": {
+    "fixedOccupation": "Other"
+  },
+  "All Industries": {
+    "occupations": ALL_OCCUPATIONS
+  },
+  "Retired": { hideOccupation: true, hideCity: true }
+};
+
+        function fillOccupationOptions(list) {
+          occupationSelect.innerHTML = "";
+          const first = document.createElement("option");
+          first.value = "";
+          first.textContent = "--Select--";
+          occupationSelect.appendChild(first);
+          list.forEach(function (o) {
+            const opt = document.createElement("option");
+            opt.value = o;        // exact value, trailing spaces preserved
+            opt.textContent = o;
+            occupationSelect.appendChild(opt);
+          });
+        }
+
+        const wfhField = document.getElementById("wfhField");
+        const wfhSelect = document.getElementById("00NU700000C7jPh");
+        const wfhDisclaimer = document.getElementById("wfhDisclaimer");
+
+        function updateWfh() {
+          const ind = businessIndustrySelect.value;
+          const employmentOn = !employmentFieldsContainer.classList.contains("hidden");
+          const showWfh = employmentOn && ind && !["Homemaker", "Retired", "Student"].includes(ind);
+          const showNote = employmentOn && (ind === "Homemaker" || showWfh);
+          if (showWfh) {
+            wfhField.classList.remove("hidden");
+          } else {
+            wfhField.classList.add("hidden");
+            wfhSelect.value = "";
+          }
+          wfhDisclaimer.classList.toggle("hidden", !showNote);
+        }
+
+        function updateOtherOccupation() {
+          const show = occupationSelect.value === "Other" && !employmentFieldsContainer.classList.contains("hidden");
+          if (show) {
+            otherOccupationField.classList.remove("hidden");
+          } else {
+            otherOccupationField.classList.add("hidden");
+            otherOccupationInput.value = "";
+          }
+          updateWfh();
+        }
+
+        function applyIndustryRules() {
+          const cfg = INDUSTRY_CONFIG[businessIndustrySelect.value];
+          const relVal = relationshipSelect.value;
+          if (!(relVal === "Spouse" || relVal === "Unrelated Named Insured")) return;
+
+          cityOfEmploymentField.classList.remove("hidden");
+          occupationWrapper.classList.remove("hidden");
+          occupationSelect.value = "";
+          otherOccupationInput.value = "";
+          otherOccupationInput.maxLength = (cfg && cfg.otherMaxLength) || 50;
+
+          if (!businessIndustrySelect.value) {
+            fillOccupationOptions([]);
+          } else if (cfg && cfg.hideOccupation) {
+            fillOccupationOptions([]);
+            occupationWrapper.classList.add("hidden");
+            if (cfg.hideCity) {
+              cityOfEmploymentField.classList.add("hidden");
+              document.getElementById("cityOfEmployment").value = "";
+            }
+          } else if (cfg && cfg.fixedOccupation) {
+            fillOccupationOptions([cfg.fixedOccupation]);
+            occupationSelect.value = cfg.fixedOccupation;
+            occupationWrapper.classList.add("hidden");
+          } else {
+            fillOccupationOptions(cfg ? cfg.occupations : ALL_OCCUPATIONS);
+          }
+          updateOtherOccupation();
+        }
+
+        businessIndustrySelect.addEventListener("change", applyIndustryRules);
+        occupationSelect.addEventListener("change", updateOtherOccupation);
+
         // Toggle employment fields based on relationship
         function toggleEmploymentFields() {
          const relationshipValue = relationshipSelect.value;
          const shouldShowEmployment = relationshipValue === "Spouse" || relationshipValue === "Unrelated Named Insured";
-         
+
          if (shouldShowEmployment) {
            employmentFieldsContainer.classList.remove("hidden");
            cityOfEmploymentField.classList.remove("hidden");
-           // Reset fields when shown
-           document.getElementById("businessIndustry").value = "";
-           document.getElementById("occupation").value = "";
+           occupationWrapper.classList.remove("hidden");
+           businessIndustrySelect.value = "";
+           fillOccupationOptions([]);
            document.getElementById("cityOfEmployment").value = "";
+           otherOccupationInput.value = "";
+           updateOtherOccupation();
          } else {
            employmentFieldsContainer.classList.add("hidden");
            cityOfEmploymentField.classList.add("hidden");
+           otherOccupationField.classList.add("hidden");
+           otherOccupationInput.value = "";
+           updateWfh();
          }
         }
 
@@ -848,11 +1120,22 @@ updateVinVisibility();
 
 
         // Employment field data (conditionally validated)
-        const employmentFieldData = [
-         { id: "businessIndustry", label: "Business/Industry" },
-         { id: "occupation", label: "Occupation" },
-         { id: "cityOfEmployment", label: "City of Employment" }
-        ];
+        function getEmploymentFieldData() {
+         const list = [{ id: "businessIndustry", label: "Business/Industry" }];
+         if (!occupationWrapper.classList.contains("hidden") || occupationSelect.value) {
+           list.push({ id: "occupation", label: "Occupation" });
+         }
+         if (!otherOccupationField.classList.contains("hidden")) {
+           list.push({ id: "00NU700000C7cRX", label: "Other Occupation" });
+         }
+         if (!wfhField.classList.contains("hidden")) {
+           list.push({ id: "00NU700000C7jPh", label: "Do you work from Home?" });
+         }
+         if (!cityOfEmploymentField.classList.contains("hidden")) {
+           list.push({ id: "cityOfEmployment", label: "City of Employment" });
+         }
+         return list;
+        }
 
         // NEW: Child discount field data (conditionally validated)
         const childDiscountFieldData = [
@@ -915,7 +1198,7 @@ if (!isRequestTypeSelected()) {
          const shouldValidateEmployment = relationshipValue === "Spouse" || relationshipValue === "Unrelated Named Insured";
          
          if (shouldValidateEmployment) {
-           employmentFieldData.forEach((field) => {
+           getEmploymentFieldData().forEach((field) => {
              const input = document.getElementById(field.id);
              if (!input.value.trim()) {
                missing.push(field.label);
@@ -999,9 +1282,9 @@ if (!vinFieldContainer.classList.contains("hidden")) {
          const shouldIncludeEmployment = relationshipValue === "Spouse" || relationshipValue === "Unrelated Named Insured";
          
          if (shouldIncludeEmployment) {
-           employmentFieldData.forEach((field) => {
+           getEmploymentFieldData().forEach((field) => {
              const input = document.getElementById(field.id);
-             const value = input.value.trim();
+             const value = field.id === "occupation" ? input.value : input.value.trim();
              if (!missing.includes(field.label) && value) {
                completedData.push(`${field.label} = ${value}`);
              }
@@ -1031,6 +1314,45 @@ function formatDateToISO(dateStr) {
   const [month, day, year] = dateStr.split("/");
   return `${year}-${month.padStart(2,'0')}-${day.padStart(2,'0')}`;
 }
+const driverDOBInput = document.getElementById("driverDOB");
+
+function calculateDriverAge() {
+    const dobValue = driverDOBInput.value.trim();
+
+    if (!dobValue || !/^\d{2}\/\d{2}\/\d{4}$/.test(dobValue)) {
+        return "";
+    }
+
+    const [month, day, year] = dobValue.split("/").map(Number);
+
+    const dob = new Date(year, month - 1, day);
+
+    // Validate the actual calendar date
+    if (
+        dob.getFullYear() !== year ||
+        dob.getMonth() !== month - 1 ||
+        dob.getDate() !== day
+    ) {
+        return "";
+    }
+
+    const today = new Date();
+
+    let age = today.getFullYear() - year;
+
+    const birthdayNotReached =
+        today.getMonth() < dob.getMonth() ||
+        (
+            today.getMonth() === dob.getMonth() &&
+            today.getDate() < dob.getDate()
+        );
+
+    if (birthdayNotReached) {
+        age--;
+    }
+
+    return age >= 0 ? String(age) : "";
+}
 
 function getSelectedRadioValue(name) {
   const selected = document.querySelector(`input[name="${name}"]:checked`);
@@ -1056,6 +1378,8 @@ const allFormData = {
 
   Business_Industry: document.getElementById("businessIndustry")?.value || "",
   Occupation: document.getElementById("occupation")?.value || "",
+  Other_Occupation: document.getElementById("00NU700000C7cRX")?.value || "",
+  Is_this_request_for_Work_From_Home: document.getElementById("00NU700000C7jPh")?.value || "",
   City_of_Employer_School: document.getElementById("cityOfEmployment")?.value || "",
 
   License_State_AutoOwners: document.getElementById("licenseState")?.value || "",
@@ -1066,9 +1390,7 @@ const allFormData = {
   Motorcycle_Safety_Foundation_Discount: document.getElementById("motorcycleSafety")?.value || "",
 
   More_Vehicles_Than_Drivers: document.getElementById("moreVehiclesThanDrivers")?.value || "",
-Age: (vehicleAgeContainer.classList.contains('hidden') || !vehicleAgeInput.value.trim())
-    ? "0"
-    : vehicleAgeInput.value.trim(),
+Age: calculateDriverAge(),
   VIN_number: document.getElementById("extraVehicleVIN")?.value || "",
 
   Carrier: "Auto Owners",
