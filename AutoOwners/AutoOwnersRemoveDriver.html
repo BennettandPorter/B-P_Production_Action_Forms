@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>AutoOwners Remove Driver Form</title>
+    <title>Auto Owners Form</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pikaday/css/pikaday.css" />
     <script src="https://cdn.jsdelivr.net/npm/pikaday/pikaday.js"></script>
@@ -13,11 +13,12 @@
     </style>
   </head>
   <body class="bg-gray-100 flex items-center justify-center min-h-screen p-6">
+    <body class="bg-gray-100 flex items-center justify-center min-h-screen p-6">
     <form
       id="mainForm"
       action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00D4x000006s8rs"
       method="POST"
-      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-xl space-y-8 relative"
+      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-4xl space-y-8"
       autocomplete="off"
       novalidate
     >
@@ -52,19 +53,51 @@
         </div>
       </div>
 
-      <div class="bg-gray-50 border rounded-xl p-6 shadow-inner">
-        <h3 class="text-xl font-semibold mb-4 text-gray-700">Remove Driver Details</h3>
+<div class="mb-4 p-3 bg-red-50 border border-red-300 rounded-lg">
+  <p class="text-sm font-bold text-red-700">
+    Please refer to your attached Auto Policy and ensure that the Driver's
+    First and Last Names exactly match the Name listed on the policy.
+  </p>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+  
+  <div>
+    <label for="driverFirstName" class="block text-sm font-medium text-gray-700 mb-1">
+      First Name<span class="star">*</span>
+    </label>
+    <input
+      type="text"
+      id="driverFirstName"
+      name="First_Name__c"
+      class="w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+    />
+  </div>
 
-        <div class="grid grid-cols-2 gap-4 mb-4">
-          <div>
-            <label for="driverName" class="block text-sm font-medium text-gray-700 mb-1">Driver Name<span class="star">*</span></label>
-            <input type="text" id="driverName" name="First_Name__c" class="w-full p-2 border border-gray-300 rounded-lg shadow-sm" />
-          </div>
-          <div>
-            <label for="driverAge" class="block text-sm font-medium text-gray-700 mb-1">Age<span class="star">*</span></label>
-            <input type="text" id="driverAge" name="Age__c" maxlength="3" class="w-full p-2 border border-gray-300 rounded-lg shadow-sm" />
-          </div>
-        </div>
+  <div>
+    <label for="driverLastName" class="block text-sm font-medium text-gray-700 mb-1">
+      Last Name<span class="star">*</span>
+    </label>
+    <input
+      type="text"
+      id="driverLastName"
+      name="Last_Name__c"
+      class="w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+    />
+  </div>
+</div>
+
+<div class="mb-4">
+  <label for="driverAge" class="block text-sm font-medium text-gray-700 mb-1">
+    Age<span class="star">*</span>
+  </label>
+  <input
+    type="text"
+    id="driverAge"
+    name="Age__c"
+    maxlength="3"
+    class="w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+  />
+</div>
 
         <div class="mb-4">
           <label for="00NU7000005zuVR" class="block text-sm font-medium text-gray-700">Relationship To Insured<span class="star">*</span></label>
@@ -87,7 +120,7 @@
             <option value="">--Select--</option>
             <option value="Deceased">Deceased</option>
             <option value="Divorced">Divorced</option>
-            <option value="Moved out of household">Moved out of household</option>
+            <option value="Moved">Moved</option>
             <option value="Other">Other</option>
           </select>
         </div>
@@ -123,13 +156,12 @@
       <input type="hidden" name="retURL" value="https://bennettandporter.com/" />
       <input type="hidden" id="formDataJson" name="Form_Captured_Data__c" value="" />
       <input type="hidden" id="formMissingData" name="Form_Missing_Data__c" value="" />
-      <input type="hidden" name="first_name" value="Remove Driver AutoOwners" />
-      <input type="hidden" name="last_name" value="Test" />
+      <input type="hidden" name="first_name" value="Auto Owners" />
+      <input type="hidden" name="last_name" value="Remove Driver" />
       <input type="hidden" name="status" value="New" />
       <input type="hidden" name="phone" value="28436836129" />
       <input type="hidden" name="lead_source" value="Web Form" />
-      <input type="hidden" name="company" value="Test Company" />
-      <input type="hidden" name="Debug_Notes__c" value="AutoOwners Test: 2025-06-27 07:21AM" />
+      <input type="hidden" name="company" value="Auto Owners" />
       <input type="hidden" name="Carrier__c" value="Auto Owners" />
       <input type="hidden" name="delete_Action_Form__c" value="1" />
       <input type="hidden" id="allFormData" name="All_Form_Data__c" value="" />
@@ -212,7 +244,8 @@ new Pikaday({
           { id: "Is_this_a_quote_or_a_change_request__c", label: "Request Type", type: "radio" },
           { id: "00NU7000005zuX3", label: "Policy Number" },
           { id: "00NU7000005zuLl", label: "Effective Date", type: "date" },
-          { id: "driverName", label: "Driver Name" },
+          { id: "driverFirstName", label: "First Name" },
+          { id: "driverLastName", label: "Last Name" },
           { id: "driverAge", label: "Age" },
           { id: "00NU7000005zuVR", label: "Relationship To Insured" },
           { id: "reasonToDelete", label: "Reason to delete driver" },
@@ -275,8 +308,12 @@ const allFormData = {
   Is_this_a_quote_or_a_change_request: getSelectedRadioValue("Is_this_a_quote_or_a_change_request__c"), 
   Policy_Number: document.getElementById("00NU7000005zuX3")?.value || "",
   Effective_Date: formatDateToISO(document.getElementById("00NU7000005zuLl")?.value),
-  First_Name: document.getElementById("driverName")?.value || "",
-  Age: document.getElementById("driverAge")?.value || "",
+  First_Name: (
+  (document.getElementById("driverFirstName")?.value || "").trim() +
+  " " +
+  (document.getElementById("driverLastName")?.value || "").trim()
+).trim(),  
+Age: document.getElementById("driverAge")?.value || "",
   Relationship_to_Insured: document.getElementById("00NU7000005zuVR")?.value || "",
   reasonToDelete: document.getElementById("reasonToDelete")?.value || "",
   Other_Reason: document.getElementById("otherReason")?.value || "",
