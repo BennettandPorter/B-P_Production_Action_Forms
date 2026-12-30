@@ -16,16 +16,14 @@
       }
     </style>
   </head>
-  <body class="bg-gray-100 flex items-center justify-center min-h-screen p-6">
-    <form
+<form
       id="mainForm"
       action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00D4x000006s8rs"
       method="POST"
-      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-xl space-y-8"
+      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-4xl space-y-8"
       autocomplete="off"
       novalidate
-    >
-      <textarea
+    >    <textarea
         id="00NU7000008TS4L"
         name="All_Form_Data__c"
         rows="50"
@@ -102,6 +100,9 @@
         </div>
 
         <div class="mb-4">
+          <div class="bg-red-50 border border-red-500 text-red-600 font-bold p-3 rounded-lg mt-2 mb-3">
+            Please refer to the attached policy’s Vehicle Section and Enter the VIN of the vehicle you want to remove.
+          </div>
           <label for="00NU700000616Sv" class="block text-sm font-medium text-gray-700">
             Please enter VIN of the vehicle being removed<span class="star">*</span>
           </label>
@@ -117,7 +118,7 @@
         </div>
       </section>
 
-      <input type="hidden" name="oid" value="00D4x000006s8rs" />
+      <input type="hidden" name="oid" value="00DU700000AcTJN" />
       <input type="hidden" name="retURL" value="https://bennettandporter.com/" />
       <input type="hidden" name="first_name" value="Auto Owners" />
       <input type="hidden" name="last_name" value="Remove Vehicle" />
