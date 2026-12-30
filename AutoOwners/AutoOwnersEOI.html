@@ -28,7 +28,7 @@
       id="mainForm"
       action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00D4x000006s8rs"
       method="POST"
-      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-xl space-y-8 relative"
+      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-4xl space-y-8"
       autocomplete="off"
       novalidate
     >
@@ -43,7 +43,7 @@
       ></textarea>
 
       <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">
-        EOI Auto Owners Form
+        Mortgagee Change Auto Owners Form
       </h2>
 
       <!-- Policy Changes Section -->
@@ -113,13 +113,68 @@
             autocomplete="off"
           />
         </div>
+
+        <!-- Mortgagee Change Type Selector -->
+<fieldset class="mt-4">
+    <legend class="block text-sm font-medium text-gray-700 mb-2">
+        What kind of Mortgagee Change do you want to perform?<span class="star">*</span>
+    </legend>
+
+    <div class="flex flex-wrap gap-4 text-sm">
+        <label class="inline-flex items-center">
+            <input
+                type="radio"
+                name="mortgageeChangeType"
+                value="Add Mortgagee"
+                class="mr-2"
+            />
+            Add Mortgagee
+        </label>
+
+        <label class="inline-flex items-center">
+            <input
+                type="radio"
+                name="mortgageeChangeType"
+                value="Remove Mortgagee"
+                class="mr-2"
+            />
+            Remove Mortgagee
+        </label>
+
+        <label class="inline-flex items-center">
+            <input
+                type="radio"
+                name="mortgageeChangeType"
+                value="Replace Mortgagee"
+                class="mr-2"
+            />
+            Replace Mortgagee
+        </label>
+    </div>
+</fieldset>
       </section>
 
-      <!-- Remove Mortgage Details Section -->
-      <section class="bg-gray-50 border rounded-xl p-6 shadow-inner" aria-label="Remove Mortgage Details Section">
+<!-- Replace Mortgagee Details Outer Box -->
+<div id="replaceMortgageWrapper" class="space-y-4">
+
+    <h3
+        id="replaceMortgageTitle"
+        class="hidden text-xl font-semibold text-gray-700"
+    >
+        Replace Mortgagee Details
+    </h3>
+
+          <!-- Remove Mortgage Details Section -->
+      <section id="removeMortgageSection" class="hidden bg-gray-50 border rounded-xl p-6 shadow-inner" aria-label="Remove Mortgage Details Section">
         <h3 class="text-xl font-semibold mb-4 text-gray-700">Remove Mortgage Details</h3>
 
         <div class="mb-4">
+              <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-3">
+        <p class="text-red-700 font-bold text-sm">
+            Please see the attached policy to ensure you enter the name of the Mortgage company exactly as listed.
+        </p>
+    </div>
+
           <label for="numMortgageeToDelete" class="block text-sm font-medium text-gray-700">
             Please select the number of mortgagee you want to delete<span class="star">*</span>
           </label>
@@ -146,8 +201,9 @@
         </div>
       </section>
 
-      <!-- Add Mortgage Details Section -->
-      <section class="bg-gray-50 border rounded-xl p-6 shadow-inner" aria-label="Add Mortgage Details Section">
+
+    <!-- Add Mortgage Details Section -->
+      <section id="addMortgageSection" class="hidden bg-gray-50 border rounded-xl p-6 shadow-inner" aria-label="Add Mortgage Details Section">
         <h3 class="text-xl font-semibold mb-4 text-gray-700">Add Mortgage Details</h3>
 
         <div class="mb-4">
@@ -172,7 +228,7 @@
               </label>
               <select id="00NU70000085iIL" name="Interest_Type_1__c" title="Interest Type 1" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 required">
                 <option value="">--None--</option>
-                <option value="MortgageeHome Equity Line of Credit">MortgageeHome Equity Line of Credit</option>
+                <option value="Mortgagee/Home Equity Line of Credit">MortgageeHome Equity Line of Credit</option>
                 <option value="Additional Interest">Additional Interest</option>
               </select>
             </div>
@@ -367,7 +423,7 @@
               </label>
               <select id="00NU70000085ia5" name="Interest_Type_2__c" title="Interest Type 2" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 required">
                 <option value="">--None--</option>
-                <option value="MortgageeHome Equity Line of Credit">MortgageeHome Equity Line of Credit</option>
+                <option value="Mortgagee/Home Equity Line of Credit">MortgageeHome Equity Line of Credit</option>
                 <option value="Additional Interest">Additional Interest</option>
               </select>
             </div>
@@ -562,7 +618,7 @@
               </label>
               <select id="00NU70000085igX" name="Interest_Type_3__c" title="Interest Type 3" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 required">
                 <option value="">--None--</option>
-                <option value="MortgageeHome Equity Line of Credit">MortgageeHome Equity Line of Credit</option>
+                <option value="Mortgagee/Home Equity Line of Credit">MortgageeHome Equity Line of Credit</option>
                 <option value="Additional Interest">Additional Interest</option>
               </select>
             </div>
@@ -750,6 +806,8 @@
         </div>
       </section>
 
+
+</div>
       <!-- Hidden Salesforce fields -->
       <input type="hidden" name="oid" value="00D4x000006s8rs" />
       <input type="hidden" name="retURL" value="https://bennettandporter.com/" />
@@ -848,6 +906,52 @@
         const editBtn = document.getElementById("editBtn");
         const allFormDataTextarea = document.getElementById("00NU7000008TS4L");
 
+        // Mortgagee Change Type UI handling
+const mortgageeChangeRadios = document.querySelectorAll(
+    'input[name="mortgageeChangeType"]'
+);
+
+const removeMortgageSection = document.getElementById("removeMortgageSection");
+const addMortgageSection = document.getElementById("addMortgageSection");
+
+const replaceMortgageWrapper = document.getElementById("replaceMortgageWrapper");
+const replaceMortgageTitle = document.getElementById("replaceMortgageTitle");
+
+function updateMortgageeChangeSections() {
+    const selected = document.querySelector(
+        'input[name="mortgageeChangeType"]:checked'
+    )?.value || "";
+
+    if (removeMortgageSection) {
+      removeMortgageSection.classList.toggle(
+        "hidden",
+        !(selected === "Remove Mortgagee" || selected === "Replace Mortgagee")
+      );
+    }
+
+    if (addMortgageSection) {
+      addMortgageSection.classList.toggle(
+        "hidden",
+        !(selected === "Add Mortgagee" || selected === "Replace Mortgagee")
+      );
+    }
+
+    const isReplace = selected === "Replace Mortgagee";
+
+    replaceMortgageTitle.classList.toggle("hidden", !isReplace);
+
+    replaceMortgageWrapper.classList.toggle("border", isReplace);
+    replaceMortgageWrapper.classList.toggle("border-gray-300", isReplace);
+    replaceMortgageWrapper.classList.toggle("rounded-xl", isReplace);
+    replaceMortgageWrapper.classList.toggle("p-6", isReplace);
+    replaceMortgageWrapper.classList.toggle("shadow-sm", isReplace);
+    replaceMortgageWrapper.classList.toggle("bg-white", isReplace);
+}
+
+mortgageeChangeRadios.forEach((radio) =>
+    radio.addEventListener("change", updateMortgageeChangeSections)
+);
+
         const radios = document.querySelectorAll('input[name="requestTypeRadios"]');
         const hiddenSelect = document.getElementById("00NU7000006IOzh");
         radios.forEach((radio) =>
@@ -933,7 +1037,7 @@
     const val = interestEl.value;
 
     // Mortgagee Rank flow
-    if (val === "MortgageeHome Equity Line of Credit") {
+    if (val === "Mortgagee/Home Equity Line of Credit") {
       rankWrap.classList.remove("hidden");
       partyWrap.classList.add("hidden");
 
@@ -1027,8 +1131,6 @@
           { radioGroupName: "requestTypeRadios", label: "Select the Request Type" },
           { id: "00NU7000005zuX3", label: "Policy Number" },
           { id: "00NU7000005zuLl", label: "Effective Date", type: "date" },
-          { id: "numMortgageeToDelete", label: "Num Delete Mortgagees" },
-          { id: "numMortgageeToAdd", label: "Num Add Mortgagees" },
         ];
 
         const addMortgageeFields = {
@@ -1064,55 +1166,64 @@
           ],
         };
 
-       function validateFields() {
-  const missing = [];
+        function validateFields() {
+          const missing = [];
+          const selectedType = document.querySelector(
+            'input[name="mortgageeChangeType"]:checked'
+          )?.value || "";
 
-  coreMandatoryFields.forEach((field) => {
-    const error = validateField(field);
-    if (error) missing.push(error);
-  });
+          if (!selectedType) {
+            missing.push("Select the Mortgagee Change Type");
+          }
 
-  const numAdd = parseInt(
-    getFieldValue({ id: "numMortgageeToAdd" }) || "0",
-    10
-  );
+          coreMandatoryFields.forEach((field) => {
+            const error = validateField(field);
+            if (error) missing.push(error);
+          });
 
-  for (let i = 1; i <= numAdd; i++) {
-    const interestType = document.getElementById(
-      i === 1
-        ? "00NU70000085iIL"
-        : i === 2
-        ? "00NU70000085ia5"
-        : "00NU70000085igX"
-    )?.value;
+          const needsRemove = selectedType === "Remove Mortgagee" || selectedType === "Replace Mortgagee";
+          const needsAdd = selectedType === "Add Mortgagee" || selectedType === "Replace Mortgagee";
 
-    addMortgageeFields[i].forEach((fieldDef) => {
-      // Skip Mortgagee Rank when Additional Interest selected
-      if (
-        fieldDef.label.includes("Mortgagee Rank") &&
-        interestType === "Additional Interest"
-      ) {
-        return;
-      }
+          if (needsRemove) {
+            const deleteCountValue = getFieldValue({ id: "numMortgageeToDelete" });
+            if (!deleteCountValue || deleteCountValue === "0") {
+              missing.push("Select the number of Mortgagees to delete");
+            } else {
+              const deleteCount = parseInt(deleteCountValue, 10);
+              const deleteFields = [
+                { id: "00NU70000085jkf", label: "Mortgagee Name to Delete 1" },
+                { id: "00NU70000085jmH", label: "Mortgagee Name to Delete 2" }
+              ];
+              deleteFields.slice(0, deleteCount).forEach((field) => {
+                const error = validateField(field);
+                if (error) missing.push(error);
+              });
+            }
+          }
 
-      // Skip Party Code when Mortgagee selected
-      if (
-        fieldDef.label.includes("Party Code") &&
-        interestType === "MortgageeHome Equity Line of Credit"
-      ) {
-        return;
-      }
+          if (needsAdd) {
+            const addCountValue = getFieldValue({ id: "numMortgageeToAdd" });
+            if (!addCountValue || addCountValue === "0") {
+              missing.push("Select the number of Mortgagee Details to Add");
+            } else {
+              const numAdd = parseInt(addCountValue, 10);
+              for (let i = 1; i <= numAdd; i++) {
+                const interestType = document.getElementById(
+                  i === 1 ? "00NU70000085iIL" : i === 2 ? "00NU70000085ia5" : "00NU70000085igX"
+                )?.value;
 
-      const error = validateField(fieldDef);
+                addMortgageeFields[i].forEach((fieldDef) => {
+                  if (fieldDef.label.includes("Mortgagee Rank") && interestType === "Additional Interest") return;
+                  if (fieldDef.label.includes("Party Code") && interestType === "Mortgagee/Home Equity Line of Credit") return;
+                  const error = validateField(fieldDef);
+                  if (error) missing.push(error);
+                });
+              }
+            }
+          }
 
-      if (error) {
-        missing.push(error);
-      }
-    });
-  }
-
-  return missing;
-}
+          return missing;
+        }
 
         function captureAllFormDataAsJSON() {
           const formData = {};
@@ -1136,6 +1247,7 @@
             "company",
             "Company",
             "requestTypeRadios",
+            "mortgageeChangeType",
             
           ];
 
@@ -1249,12 +1361,25 @@ formData[fieldName] = value;
   const captured = [];
   const missing = [];
 
+  const selectedType = document.querySelector(
+    'input[name="mortgageeChangeType"]:checked'
+  )?.value || "";
+
+  const needsRemove =
+    selectedType === "Remove Mortgagee" ||
+    selectedType === "Replace Mortgagee";
+
+  const needsAdd =
+    selectedType === "Add Mortgagee" ||
+    selectedType === "Replace Mortgagee";
+
+  // Always audit the common fields.
   coreMandatoryFields.forEach((field) => {
     const el =
       document.getElementById(field.id) ||
-      document.querySelector(
-        'input[name="' + field.radioGroupName + '"]'
-      );
+      (field.radioGroupName
+        ? document.querySelector('input[name="' + field.radioGroupName + '"]')
+        : null);
 
     let value = "";
 
@@ -1274,38 +1399,26 @@ formData[fieldName] = value;
     }
   });
 
-  const numAdd = parseInt(
-    getFieldValue({ id: "numMortgageeToAdd" }) || "0",
-    10
-  );
+  // Include only the Remove Mortgagee fields when Remove or Replace is selected.
+  if (needsRemove) {
+    const deleteCount = parseInt(
+      getFieldValue({ id: "numMortgageeToDelete" }) || "0",
+      10
+    );
 
-  for (let i = 1; i <= numAdd; i++) {
-    const interestType = document.getElementById(
-      i === 1
-        ? "00NU70000085iIL"
-        : i === 2
-        ? "00NU70000085ia5"
-        : "00NU70000085igX"
-    )?.value;
+    const deleteCountEl = document.getElementById("numMortgageeToDelete");
+    if (deleteCount > 0) {
+      captured.push("Number of Mortgagees to Delete = " + deleteCount);
+    } else {
+      missing.push("Number of Mortgagees to Delete");
+    }
 
-    addMortgageeFields[i].forEach((f) => {
+    const deleteFields = [
+      { id: "00NU70000085jkf", label: "Mortgagee Name to Delete 1" },
+      { id: "00NU70000085jmH", label: "Mortgagee Name to Delete 2" }
+    ];
 
-      // Skip Mortgagee Rank when Additional Interest selected
-      if (
-        f.label.includes("Mortgagee Rank") &&
-        interestType === "Additional Interest"
-      ) {
-        return;
-      }
-
-      // Skip Party Code when Mortgagee selected
-      if (
-        f.label.includes("Party Code") &&
-        interestType === "MortgageeHome Equity Line of Credit"
-      ) {
-        return;
-      }
-
+    deleteFields.slice(0, Math.min(deleteCount, deleteFields.length)).forEach((f) => {
       const el = document.getElementById(f.id);
       const value = el && el.value ? el.value.trim() : "";
 
@@ -1315,6 +1428,57 @@ formData[fieldName] = value;
         missing.push(f.label);
       }
     });
+  }
+
+  // Include only the Add Mortgagee fields when Add or Replace is selected.
+  if (needsAdd) {
+    const numAdd = parseInt(
+      getFieldValue({ id: "numMortgageeToAdd" }) || "0",
+      10
+    );
+
+    if (numAdd > 0) {
+      captured.push("Number of Mortgagees to Add = " + numAdd);
+    } else {
+      missing.push("Number of Mortgagees to Add");
+    }
+
+    for (let i = 1; i <= Math.min(numAdd, 3); i++) {
+      const interestType = document.getElementById(
+        i === 1
+          ? "00NU70000085iIL"
+          : i === 2
+          ? "00NU70000085ia5"
+          : "00NU70000085igX"
+      )?.value;
+
+      addMortgageeFields[i].forEach((f) => {
+        // Skip Mortgagee Rank when Additional Interest is selected.
+        if (
+          f.label.includes("Mortgagee Rank") &&
+          interestType === "Additional Interest"
+        ) {
+          return;
+        }
+
+        // Skip Party Code for Mortgagee Home Equity Line of Credit.
+        if (
+          f.label.includes("Party Code") &&
+          interestType === "Mortgagee/Home Equity Line of Credit"
+        ) {
+          return;
+        }
+
+        const el = document.getElementById(f.id);
+        const value = el && el.value ? el.value.trim() : "";
+
+        if (value) {
+          captured.push(f.label + " = " + value);
+        } else {
+          missing.push(f.label);
+        }
+      });
+    }
   }
 
   capturedInput.value = captured.join("\n");
