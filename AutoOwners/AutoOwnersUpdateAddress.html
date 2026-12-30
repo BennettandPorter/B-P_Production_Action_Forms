@@ -26,7 +26,7 @@
       id="mainForm"
       action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00D4x000006s8rs"
       method="POST"
-      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-xl space-y-8 relative"
+      class="bg-white p-8 rounded-2xl shadow-md w-full max-w-4xl space-y-8"
       autocomplete="off"
       novalidate
     >
@@ -54,7 +54,7 @@
         <!-- Request Type -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2"
-            >Select the Request Type:</label
+            >Select the Request Type:<span class="star">*</span></label
           >
           <div class="flex space-x-4 mb-2">
             <label class="inline-flex items-center">
@@ -81,6 +81,36 @@
           </div>
         </div>
 
+        <!-- Policy Type -->
+        <div class="mt-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2"
+            >Please select your policy type:<span class="star">*</span></label
+          >
+          <div class="flex space-x-4 mb-2">
+            <label class="inline-flex items-center">
+              <input
+                type="radio"
+                name="Please_select_your_policy_type__c"
+                value="Home"
+                required
+                class="mr-2"
+              />Home
+            </label>
+            <label class="inline-flex items-center">
+              <input
+                type="radio"
+                name="Please_select_your_policy_type__c"
+                value="Auto"
+                required
+                class="mr-2"
+              />Auto
+            </label>
+          </div>
+          <div id="policyTypeError" class="error-message hidden">
+            Please select an option
+          </div>
+        </div>
+
         <!-- Policy Action -->
         <input
           type="hidden"
@@ -90,7 +120,7 @@
         />
 
         <!-- Policy Number -->
-        <div class="mb-3">
+        <div class="mb-3 mt-4">
           <label
             for="00NU7000005zuX3"
             class="block text-sm font-medium text-gray-700"
@@ -166,7 +196,7 @@
           />
         </div>
 
-        <!-- City and State row (modified) -->
+        <!-- City and State row -->
         <div class="mb-3">
           <div class="flex space-x-2" id="cityStateRow">
             <!-- City -->
@@ -186,7 +216,7 @@
               />
             </div>
 
-            <!-- State picklist (wrapped for easy hide/show) -->
+            <!-- State picklist -->
             <div class="w-1/2" id="stateWrapper">
               <label
                 for="mailingState"
@@ -327,127 +357,292 @@
           </select>
         </div>
 
-        <!-- Primary Garage Address? -->
-        <div class="mb-3">
+        <!-- ===================================================== -->
+        <!-- HOME ONLY: Has mailing address changed in last 2 yrs? -->
+        <!-- ===================================================== -->
+        <div class="mb-3 hidden" id="homeMailingChangeDiv">
           <label
-            for="hasPrimaryGarage"
+            for="mailingChange"
             class="block text-sm font-medium text-gray-700"
           >
-            Do you want to change the garaging location<span class="star"
+            Has mailing address changed in the last two years?<span
+              class="star"
               >*</span
             >
           </label>
           <select
-            id="hasPrimaryGarage"
-            name="Has_primary_garage_address__c"
+            id="mailingChange"
+            name="Do_you_want_to_change_mailing_address__c"
             class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
           >
             <option value="">--Select--</option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
+            <option value="Y">Yes</option>
+            <option value="N">No</option>
           </select>
         </div>
 
-        <!-- Is Mailing same as Garaging? -->
-        <div class="mb-3 hidden" id="mailSameAsGarageDiv">
-          <label
-            for="mailSameAsGarage"
-            class="block text-sm font-medium text-gray-700"
-          >
-            Is Mailing address same as garaging address?<span class="star"
-              >*</span
-            >
-          </label>
-          <select
-            id="mailSameAsGarage"
-            name="Is_Mailing_same_as_Garaging__c"
-            class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
-          >
-            <option value="">--Select--</option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-          </select>
-        </div>
-
-        <!-- Garaging Address fields -->
-        <div id="garagingFieldsWrapper" class="hidden">
-          <!-- Garaging Address 1 -->
+        <!-- HOME ONLY: Previous Address fields (shown when Yes) -->
+        <div id="previousAddressWrapper" class="hidden">
+          <!-- Previous Address -->
           <div class="mb-3">
             <label
-              for="garagingAddress1"
+              for="previousAddress1"
               class="block text-sm font-medium text-gray-700"
             >
-              Garaging Address 1<span class="star">*</span>
+              Previous Address<span class="star">*</span>
             </label>
             <input
               type="text"
-              id="garagingAddress1"
-              name="address2_1__c"
+              id="previousAddress1"
+              name="address_3__c"
+              maxlength="30"
               class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
               autocomplete="off"
             />
           </div>
 
-          <!-- Garaging Address 2 -->
+          <!-- Previous City -->
           <div class="mb-3">
             <label
-              for="garagingAddress2"
+              for="previousCity"
               class="block text-sm font-medium text-gray-700"
             >
-              Garaging Address 2
+              City<span class="star">*</span>
             </label>
             <input
               type="text"
-              id="garagingAddress2"
-              name="address2_2__c"
+              id="previousCity"
+              name="City_2_GL__c"
+              maxlength="255"
               class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
               autocomplete="off"
             />
           </div>
 
-          <!-- Garaging City -->
+          <!-- Previous State -->
           <div class="mb-3">
             <label
-              for="garagingCity"
+              for="previousState"
               class="block text-sm font-medium text-gray-700"
             >
-              Garaging City<span class="star">*</span>
+              State<span class="star">*</span>
             </label>
-            <input
-              type="text"
-              id="garagingCity"
-              name="City_1_GL__c"
+            <select
+              id="previousState"
+              name="License_State_AutoOwners__c"
               class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
-              autocomplete="off"
-            />
+            >
+              <option value="">--Select--</option>
+              <option value="AK">AK</option>
+              <option value="AL">AL</option>
+              <option value="AR">AR</option>
+              <option value="AZ">AZ</option>
+              <option value="CA">CA</option>
+              <option value="CO">CO</option>
+              <option value="CT">CT</option>
+              <option value="DC">DC</option>
+              <option value="DE">DE</option>
+              <option value="FL">FL</option>
+              <option value="GA">GA</option>
+              <option value="HI">HI</option>
+              <option value="IA">IA</option>
+              <option value="ID">ID</option>
+              <option value="IL">IL</option>
+              <option value="IN">IN</option>
+              <option value="KS">KS</option>
+              <option value="KY">KY</option>
+              <option value="LA">LA</option>
+              <option value="MA">MA</option>
+              <option value="MD">MD</option>
+              <option value="ME">ME</option>
+              <option value="MI">MI</option>
+              <option value="MN">MN</option>
+              <option value="MO">MO</option>
+              <option value="MS">MS</option>
+              <option value="MT">MT</option>
+              <option value="NC">NC</option>
+              <option value="ND">ND</option>
+              <option value="NE">NE</option>
+              <option value="NH">NH</option>
+              <option value="NJ">NJ</option>
+              <option value="NM">NM</option>
+              <option value="NV">NV</option>
+              <option value="NY">NY</option>
+              <option value="OH">OH</option>
+              <option value="OK">OK</option>
+              <option value="OR">OR</option>
+              <option value="PA">PA</option>
+              <option value="RI">RI</option>
+              <option value="SC">SC</option>
+              <option value="SD">SD</option>
+              <option value="TN">TN</option>
+              <option value="TX">TX</option>
+              <option value="UT">UT</option>
+              <option value="VA">VA</option>
+              <option value="VT">VT</option>
+              <option value="WA">WA</option>
+              <option value="WI">WI</option>
+              <option value="WV">WV</option>
+              <option value="WY">WY</option>
+            </select>
           </div>
 
-          <!-- Garaging Zip Code (5 + 4 with hyphen) -->
+          <!-- Previous Zip (5 + 4, 2nd has no label) -->
           <div class="mb-3">
             <label
-              for="garagingZip5"
+              for="previousZip5"
               class="block text-sm font-medium text-gray-700"
             >
-              Garaging Zip Code<span class="star">*</span>
+              Zip Code<span class="star">*</span>
             </label>
             <div class="flex items-center space-x-2">
               <input
                 type="text"
-                id="garagingZip5"
-                name="Zip_Code_1_GL__c"
-                class="mt-1 w-1/2 p-2 border border-gray-300 rounded-lg shadow-sm"
+                id="previousZip5"
+                name="Zip_Code_3_GL__c"
                 maxlength="5"
+                class="mt-1 w-1/2 p-2 border border-gray-300 rounded-lg shadow-sm"
                 autocomplete="off"
               />
               <span class="mt-2">-</span>
               <input
                 type="text"
-                id="garagingZip4"
-                name="Zip_Code_2_GL__c"
-                class="mt-1 w-1/2 p-2 border border-gray-300 rounded-lg shadow-sm"
+                id="previousZip4"
+                name="Zip_Code_4_GL__c"
                 maxlength="4"
+                class="mt-1 w-1/2 p-2 border border-gray-300 rounded-lg shadow-sm"
                 autocomplete="off"
               />
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- AUTO ONLY: Garaging questions                         -->
+        <!-- ===================================================== -->
+        <div class="hidden" id="garagingQuestionDiv">
+          <!-- Primary Garage Address? -->
+          <div class="mb-3">
+            <label
+              for="hasPrimaryGarage"
+              class="block text-sm font-medium text-gray-700"
+            >
+              Do you want to change the garaging location<span class="star"
+                >*</span
+              >
+            </label>
+            <select
+              id="hasPrimaryGarage"
+              name="Has_primary_garage_address__c"
+              class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+            >
+              <option value="">--Select--</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+
+          <!-- Is Mailing same as Garaging? -->
+          <div class="mb-3 hidden" id="mailSameAsGarageDiv">
+            <label
+              for="mailSameAsGarage"
+              class="block text-sm font-medium text-gray-700"
+            >
+              Is Mailing address same as garaging address?<span class="star"
+                >*</span
+              >
+            </label>
+            <select
+              id="mailSameAsGarage"
+              name="Is_Mailing_same_as_Garaging__c"
+              class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+            >
+              <option value="">--Select--</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+
+          <!-- Garaging Address fields -->
+          <div id="garagingFieldsWrapper" class="hidden">
+            <!-- Garaging Address 1 -->
+            <div class="mb-3">
+              <label
+                for="garagingAddress1"
+                class="block text-sm font-medium text-gray-700"
+              >
+                Garaging Address 1<span class="star">*</span>
+              </label>
+              <input
+                type="text"
+                id="garagingAddress1"
+                name="address2_1__c"
+                class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Garaging Address 2 -->
+            <div class="mb-3">
+              <label
+                for="garagingAddress2"
+                class="block text-sm font-medium text-gray-700"
+              >
+                Garaging Address 2
+              </label>
+              <input
+                type="text"
+                id="garagingAddress2"
+                name="address2_2__c"
+                class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Garaging City -->
+            <div class="mb-3">
+              <label
+                for="garagingCity"
+                class="block text-sm font-medium text-gray-700"
+              >
+                Garaging City<span class="star">*</span>
+              </label>
+              <input
+                type="text"
+                id="garagingCity"
+                name="City_1_GL__c"
+                class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Garaging Zip Code (5 + 4 with hyphen) -->
+            <div class="mb-3">
+              <label
+                for="garagingZip5"
+                class="block text-sm font-medium text-gray-700"
+              >
+                Garaging Zip Code<span class="star">*</span>
+              </label>
+              <div class="flex items-center space-x-2">
+                <input
+                  type="text"
+                  id="garagingZip5"
+                  name="Zip_Code_1_GL__c"
+                  class="mt-1 w-1/2 p-2 border border-gray-300 rounded-lg shadow-sm"
+                  maxlength="5"
+                  autocomplete="off"
+                />
+                <span class="mt-2">-</span>
+                <input
+                  type="text"
+                  id="garagingZip4"
+                  name="Zip_Code_2_GL__c"
+                  class="mt-1 w-1/2 p-2 border border-gray-300 rounded-lg shadow-sm"
+                  maxlength="4"
+                  autocomplete="off"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -460,8 +655,8 @@
         name="retURL"
         value="https://bennettandporter.com/"
       />
-      <input type="hidden" name="first_name" value="AutoOwners Update Address" />
-      <input type="hidden" name="last_name" value=" Demo Check" />
+      <input type="hidden" name="first_name" value="Auto Owners" />
+      <input type="hidden" name="last_name" value="Update Address" />
       <input type="hidden" name="status" value="New" />
       <input type="hidden" name="phone" value="28436836129" />
       <input type="hidden" name="lead_source" value="Web Form" />
@@ -484,14 +679,8 @@
       <input
         type="hidden"
         name="company"
-        value="Caelius Test AutoOwners Update Address"
+        value="Auto Owners"
       />
-      <input
-        type="hidden"
-        name="Debug_Notes__c"
-        value=" Auto Owners Test: 2025-06-27 07:21AM"
-      />
-
       <!-- Review and Submit Button -->
       <div class="flex justify-end mt-6">
         <button
@@ -546,7 +735,10 @@
         const proceedBtn = document.getElementById("proceedBtn");
         const editBtn = document.getElementById("editBtn");
 
-        // Address-related elements
+        // Auto (garaging) elements
+        const garagingQuestionDiv = document.getElementById(
+          "garagingQuestionDiv"
+        );
         const hasPrimaryGarage = document.getElementById("hasPrimaryGarage");
         const mailSameAsGarageDiv =
           document.getElementById("mailSameAsGarageDiv");
@@ -555,7 +747,16 @@
           "garagingFieldsWrapper"
         );
 
-        // City/State/Country elements for toggle
+        // Home (previous address) elements
+        const homeMailingChangeDiv = document.getElementById(
+          "homeMailingChangeDiv"
+        );
+        const mailingChange = document.getElementById("mailingChange");
+        const previousAddressWrapper = document.getElementById(
+          "previousAddressWrapper"
+        );
+
+        // City/State/Country elements
         const mailingCountry = document.getElementById("mailingCountry");
         const cityWrapper = document.getElementById("cityWrapper");
         const stateWrapper = document.getElementById("stateWrapper");
@@ -577,18 +778,37 @@
           },
         });
 
+        function getSelectedRadioValue(name) {
+          const selected = document.querySelector(
+            `input[name="${name}"]:checked`
+          );
+          return selected ? selected.value : "";
+        }
+
+        function isPolicyTypeSelected() {
+          return !!document.querySelector(
+            'input[name="Please_select_your_policy_type__c"]:checked'
+          );
+        }
+
+        function isHome() {
+          return getSelectedRadioValue("Please_select_your_policy_type__c") === "Home";
+        }
+
+        function isAuto() {
+          return getSelectedRadioValue("Please_select_your_policy_type__c") === "Auto";
+        }
+
         // Toggle State visibility and City width based on Country
         function updateCityStateVisibility() {
           const isUSA =
             mailingCountry.value === "United States of America";
 
           if (isUSA) {
-            // Show state, city half width
             stateWrapper.classList.remove("hidden");
             cityWrapper.classList.remove("w-full");
             cityWrapper.classList.add("w-1/2");
           } else {
-            // Hide state, clear its value, city full width
             stateWrapper.classList.add("hidden");
             mailingState.value = "";
             cityWrapper.classList.remove("w-1/2");
@@ -597,10 +817,84 @@
         }
 
         mailingCountry.addEventListener("change", updateCityStateVisibility);
-        // Initialize on load (respects default selected country)
         updateCityStateVisibility();
 
-        // Address dependency logic
+        function clearGaragingFields() {
+          [
+            "garagingAddress1",
+            "garagingAddress2",
+            "garagingCity",
+            "garagingZip5",
+            "garagingZip4",
+          ].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+          });
+        }
+
+        function clearPreviousFields() {
+          [
+            "previousAddress1",
+            "previousCity",
+            "previousState",
+            "previousZip5",
+            "previousZip4",
+          ].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+          });
+        }
+
+        // Show/hide whole Home vs Auto sections based on policy type
+        function updatePolicyTypeSections() {
+          if (isHome()) {
+            homeMailingChangeDiv.classList.remove("hidden");
+            // Auto section reset + hide
+            garagingQuestionDiv.classList.add("hidden");
+            hasPrimaryGarage.value = "";
+            mailSameAsGarage.value = "";
+            mailSameAsGarageDiv.classList.add("hidden");
+            garagingFieldsWrapper.classList.add("hidden");
+            clearGaragingFields();
+          } else if (isAuto()) {
+            garagingQuestionDiv.classList.remove("hidden");
+            // Home section reset + hide
+            homeMailingChangeDiv.classList.add("hidden");
+            mailingChange.value = "";
+            previousAddressWrapper.classList.add("hidden");
+            clearPreviousFields();
+          } else {
+            // No policy type selected yet
+            homeMailingChangeDiv.classList.add("hidden");
+            garagingQuestionDiv.classList.add("hidden");
+            mailingChange.value = "";
+            previousAddressWrapper.classList.add("hidden");
+            clearPreviousFields();
+            hasPrimaryGarage.value = "";
+            mailSameAsGarage.value = "";
+            mailSameAsGarageDiv.classList.add("hidden");
+            garagingFieldsWrapper.classList.add("hidden");
+            clearGaragingFields();
+          }
+        }
+
+        document
+          .querySelectorAll('input[name="Please_select_your_policy_type__c"]')
+          .forEach((radio) => {
+            radio.addEventListener("change", updatePolicyTypeSections);
+          });
+
+        // Home: mailing change question controls previous address fields
+        mailingChange.addEventListener("change", function () {
+          if (mailingChange.value === "Y") {
+            previousAddressWrapper.classList.remove("hidden");
+          } else {
+            previousAddressWrapper.classList.add("hidden");
+            clearPreviousFields();
+          }
+        });
+
+        // Auto: garaging dependency logic
         hasPrimaryGarage.addEventListener("change", function () {
           if (hasPrimaryGarage.value === "Yes") {
             mailSameAsGarageDiv.classList.remove("hidden");
@@ -621,17 +915,25 @@
           }
         });
 
-        function clearGaragingFields() {
-          [
-            "garagingAddress1",
-            "garagingAddress2",
-            "garagingCity",
-            "garagingZip5",
-            "garagingZip4",
-          ].forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) el.value = "";
-          });
+        // Conditional required helpers
+        function isPreviousAddressRequired() {
+          return isHome() && mailingChange.value === "Y";
+        }
+
+        function isGaragingQuestionRequired() {
+          return isAuto();
+        }
+
+        function isGaragingRequired() {
+          return (
+            isAuto() &&
+            hasPrimaryGarage.value === "Yes" &&
+            mailSameAsGarage.value === "No"
+          );
+        }
+
+        function isMailingChangeRequired() {
+          return isHome();
         }
 
         // List of fields for validation
@@ -643,24 +945,50 @@
             label: "Effective Date (MM/DD/YYYY)",
             type: "date",
           },
-          // Mailing address (required fields)
+          // Mailing address (always required)
           { id: "mailingAddress1", label: "Mailing Address 1" },
           { id: "mailingCity", label: "City" },
           { id: "mailingState", label: "State" },
           { id: "mailingZip5", label: "Zip" },
           { id: "mailingCountry", label: "Country" },
-          // Primary garage address picklist
+          // HOME: mailing change question (required only for Home)
+          {
+            id: "mailingChange",
+            label: "Has mailing address changed in the last two years?",
+            dependsOn: "mailingChangeRequired",
+          },
+          // HOME: previous address fields (required when Home + Yes)
+          {
+            id: "previousAddress1",
+            label: "Previous Address",
+            dependsOn: "previousRequired",
+          },
+          {
+            id: "previousCity",
+            label: "City (Previous Address)",
+            dependsOn: "previousRequired",
+          },
+          {
+            id: "previousState",
+            label: "State (Previous Address)",
+            dependsOn: "previousRequired",
+          },
+          {
+            id: "previousZip5",
+            label: "Zip Code (Previous Address)",
+            dependsOn: "previousRequired",
+          },
+          // AUTO: garaging questions
           {
             id: "hasPrimaryGarage",
-            label: "Do you have a primary garage address?",
+            label: "Do you want to change the garaging location",
+            dependsOn: "garagingQuestionRequired",
           },
-          // Mailing same as garaging picklist (conditionally required)
           {
             id: "mailSameAsGarage",
             label: "Is Mailing address same as garaging address?",
             conditional: true,
           },
-          // Garaging fields conditionally required
           {
             id: "garagingAddress1",
             label: "Garaging Address 1",
@@ -676,86 +1004,96 @@
             label: "Garaging Zip Code",
             dependsOn: "garagingRequired",
           },
-          // Pseudo field for radio group
+          // Pseudo fields for radio groups
           { id: "requestType", label: "Request Type", type: "radio" },
+          {
+            id: "policyType",
+            label: "Please select your policy type",
+            type: "radio",
+          },
         ];
 
         function isRequestTypeSelected() {
-          const selected = document.querySelector(
+          return !!document.querySelector(
             'input[name="Is_this_a_quote_or_a_change_request__c"]:checked'
           );
-          return !!selected;
         }
 
-        function isGaragingRequired() {
-          return (
-            hasPrimaryGarage.value === "Yes" && mailSameAsGarage.value === "No"
-          );
+        // Determine whether a field is required AND currently applicable
+        function isFieldMissing(field) {
+          if (field.type === "radio" && field.id === "requestType") {
+            return !isRequestTypeSelected();
+          }
+          if (field.type === "radio" && field.id === "policyType") {
+            return !isPolicyTypeSelected();
+          }
+          if (field.type === "email") {
+            const input = document.getElementById(field.id);
+            return !input.value.trim() || !input.checkValidity();
+          }
+          if (field.type === "date") {
+            const val = document.getElementById(field.id).value.trim();
+            const dateRegex =
+              /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/(1[0-9]{3}|2[0-9]{3}|30[0-9]{2})$/;
+            return !val || !dateRegex.test(val);
+          }
+          if (field.id === "mailingState") {
+            const isUSA =
+              mailingCountry.value === "United States of America";
+            const input = document.getElementById(field.id);
+            return isUSA && !input.value.trim();
+          }
+          if (field.conditional) {
+            // mailSameAsGarage
+            if (isAuto() && hasPrimaryGarage.value === "Yes") {
+              return !document.getElementById(field.id).value.trim();
+            }
+            return false;
+          }
+          if (field.dependsOn === "garagingRequired") {
+            if (isGaragingRequired()) {
+              return !document.getElementById(field.id).value.trim();
+            }
+            return false;
+          }
+          if (field.dependsOn === "garagingQuestionRequired") {
+            if (isGaragingQuestionRequired()) {
+              return !document.getElementById(field.id).value.trim();
+            }
+            return false;
+          }
+          if (field.dependsOn === "mailingChangeRequired") {
+            if (isMailingChangeRequired()) {
+              return !document.getElementById(field.id).value.trim();
+            }
+            return false;
+          }
+          if (field.dependsOn === "previousRequired") {
+            if (isPreviousAddressRequired()) {
+              return !document.getElementById(field.id).value.trim();
+            }
+            return false;
+          }
+          return !document.getElementById(field.id).value.trim();
         }
 
         // Validation function
         function validateFields() {
           const missing = [];
           fieldData.forEach((field) => {
-            if (field.type === "radio" && field.id === "requestType") {
-              if (!isRequestTypeSelected()) {
-                missing.push(field.label);
-              }
-            } else if (field.type === "email") {
-              const input = document.getElementById(field.id);
-              if (!input.value.trim() || !input.checkValidity()) {
-                missing.push(field.label);
-              }
-            } else if (field.type === "date") {
-              const val = document.getElementById(field.id).value.trim();
-              const dateRegex =
-                /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/(1[0-9]{3}|2[0-9]{3}|30[0-9]{2})$/;
-              if (!val || !dateRegex.test(val)) {
-                missing.push(field.label);
-              }
-            } else if (field.id === "mailingState") {
-              // State required only when Country is USA
-              const isUSA =
-                mailingCountry.value === "United States of America";
-              const input = document.getElementById(field.id);
-              if (isUSA && !input.value.trim()) {
-                missing.push(field.label);
-              }
-            } else if (field.conditional) {
-              // mailSameAsGarage only required if hasPrimaryGarage = Yes
-              if (hasPrimaryGarage.value === "Yes") {
-                const input = document.getElementById(field.id);
-                if (!input.value.trim()) {
-                  missing.push(field.label);
-                }
-              }
-            } else if (field.dependsOn === "garagingRequired") {
-              if (isGaragingRequired()) {
-                const input = document.getElementById(field.id);
-                if (!input.value.trim()) {
-                  missing.push(field.label);
-                }
-              }
-            } else {
-              const input = document.getElementById(field.id);
-              if (!input.value.trim()) {
-                missing.push(field.label);
-              }
+            if (isFieldMissing(field)) {
+              missing.push(field.label);
             }
           });
           return missing;
         }
-// allFormData JSON functions (same as previous forms)
-function formatDateToISO(dateStr) {
-  if (!dateStr || !/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) return "";
-  const [month, day, year] = dateStr.split("/");
-  return `${year}-${month.padStart(2,'0')}-${day.padStart(2,'0')}`;
-}
 
-function getSelectedRadioValue(name) {
-  const selected = document.querySelector(`input[name="${name}"]:checked`);
-  return selected ? selected.value : "";
-}
+        function formatDateToISO(dateStr) {
+          if (!dateStr || !/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) return "";
+          const [month, day, year] = dateStr.split("/");
+          return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+        }
+
         // Review button handler
         reviewBtn.addEventListener("click", () => {
           const missing = validateFields();
@@ -764,93 +1102,124 @@ function getSelectedRadioValue(name) {
           const missingData = [];
           const completedData = [];
 
-          // Handle Request Type radios for captured / missing data
+          // Request Type radios
           const selectedReq = document.querySelector(
             'input[name="Is_this_a_quote_or_a_change_request__c"]:checked'
           );
-
           if (!selectedReq) {
             missingData.push("Request Type");
           } else {
             completedData.push(`Request Type = ${selectedReq.value}`);
           }
 
+          // Policy Type radios
+          const selectedPolicy = document.querySelector(
+            'input[name="Please_select_your_policy_type__c"]:checked'
+          );
+          if (!selectedPolicy) {
+            missingData.push("Please select your policy type");
+          } else {
+            completedData.push(
+              `Please select your policy type = ${selectedPolicy.value}`
+            );
+          }
+
           // Build captured/missing data for the rest
           fieldData.forEach((field) => {
-            if (field.type === "radio" && field.id === "requestType") {
+            if (field.type === "radio") {
               return;
             }
 
             const inputElem = document.getElementById(field.id);
             let val = "";
-
             if (inputElem) {
               val = (inputElem.value || "").trim();
             }
 
-            let isMissing = false;
-
-            // Apply the same conditional rules as validateFields
-            if (field.type === "email") {
-              if (!val || !inputElem.checkValidity()) isMissing = true;
-            } else if (field.type === "date") {
-              const dateRegex =
-                /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/(1[0-9]{3}|2[0-9]{3}|30[0-9]{2})$/;
-              if (!val || !dateRegex.test(val)) isMissing = true;
-            } else if (field.id === "mailingState") {
-              const isUSA =
-                mailingCountry.value === "United States of America";
-              if (isUSA && !val) {
-                isMissing = true;
-              }
-            } else if (field.conditional) {
-              if (hasPrimaryGarage.value === "Yes" && !val) {
-                isMissing = true;
-              }
-            } else if (field.dependsOn === "garagingRequired") {
-              if (isGaragingRequired() && !val) {
-                isMissing = true;
-              }
-            } else {
-              if (!val) {
-                isMissing = true;
-              }
-            }
-
-            if (isMissing) {
+            if (isFieldMissing(field)) {
               missingData.push(field.label);
-            } else {
+            } else if (val) {
               completedData.push(`${field.label} = ${val}`);
             }
           });
 
           const formCapturedDataStr = completedData.join("\n");
           const formMissingDataStr = missingData.join("\n");
-// Build allFormData JSON
-const allFormData = {
-  Email: document.getElementById("email")?.value || "",
-  Request_Type: getSelectedRadioValue("Is_this_a_quote_or_a_change_request__c"),
-  Policy_Number: document.getElementById("00NU7000005zuX3")?.value || "",
-  Effective_Date: formatDateToISO(document.getElementById("00NU7000005zuLl")?.value),
-  Mailing_Address_1: document.getElementById("mailingAddress1")?.value || "",
-  Mailing_Address_2: document.getElementById("mailingAddress2")?.value || "",
-  Mailing_City: document.getElementById("mailingCity")?.value || "",
-  Mailing_State: document.getElementById("mailingState")?.value || "",
-  Mailing_Zip_5: document.getElementById("mailingZip5")?.value || "",
-  Mailing_Zip_4: document.getElementById("mailingZip4")?.value || "",
-  Mailing_Country: document.getElementById("mailingCountry")?.value || "",
-  Change_Garaging_Location: document.getElementById("hasPrimaryGarage")?.value || "",
-  Mailing_Same_As_Garaging: document.getElementById("mailSameAsGarage")?.value || "",
-  Garaging_Address_1: document.getElementById("garagingAddress1")?.value || "",
-  Garaging_Address_2: document.getElementById("garagingAddress2")?.value || "",
-  Garaging_City: document.getElementById("garagingCity")?.value || "",
-  Garaging_Zip_5: document.getElementById("garagingZip5")?.value || "",
-  Garaging_Zip_4: document.getElementById("garagingZip4")?.value || "",
-  Carrier: "Auto Owners",
-  Policy_Action: document.getElementById("00NU7000005zuNN")?.value || ""
-};
 
-document.getElementById("allFormData").value = JSON.stringify(allFormData);
+          // Build allFormData JSON
+          const allFormData = {
+            Email: document.getElementById("email")?.value || "",
+
+            Is_this_a_quote_or_a_change_request: getSelectedRadioValue(
+              "Is_this_a_quote_or_a_change_request__c"
+            ),
+
+            Please_select_your_policy_type: getSelectedRadioValue(
+              "Please_select_your_policy_type__c"
+            ),
+
+            Policy_Number:
+              document.getElementById("00NU7000005zuX3")?.value || "",
+
+            Effective_Date: formatDateToISO(
+              document.getElementById("00NU7000005zuLl")?.value
+            ),
+
+            // Mailing address
+            address_1:
+              document.getElementById("mailingAddress1")?.value || "",
+            address_2:
+              document.getElementById("mailingAddress2")?.value || "",
+            city_1: document.getElementById("mailingCity")?.value || "",
+            AutoOwners_State:
+              document.getElementById("mailingState")?.value || "",
+            Zip_Auto_Owners_1:
+              document.getElementById("mailingZip5")?.value || "",
+            Zip_Auto_Owners_2:
+              document.getElementById("mailingZip4")?.value || "",
+            Auto_Owners_Country_1:
+              document.getElementById("mailingCountry")?.value || "",
+
+            // HOME: previous address
+            Do_you_want_to_change_mailing_address:
+              document.getElementById("mailingChange")?.value || "",
+            address_3:
+              document.getElementById("previousAddress1")?.value || "",
+            City_2_GL:
+              document.getElementById("previousCity")?.value || "",
+            License_State_AutoOwners:
+              document.getElementById("previousState")?.value || "",
+            Zip_Code_3_GL:
+              document.getElementById("previousZip5")?.value || "",
+            Zip_Code_4_GL:
+              document.getElementById("previousZip4")?.value || "",
+
+            // AUTO: garaging address
+            Has_primary_garage_address:
+              document.getElementById("hasPrimaryGarage")?.value || "",
+            Is_Mailing_same_as_Garaging:
+              document.getElementById("mailSameAsGarage")?.value || "",
+            address2_1:
+              document.getElementById("garagingAddress1")?.value || "",
+            address2_2:
+              document.getElementById("garagingAddress2")?.value || "",
+            City_1_GL:
+              document.getElementById("garagingCity")?.value || "",
+            Zip_Code_1_GL:
+              document.getElementById("garagingZip5")?.value || "",
+            Zip_Code_2_GL:
+              document.getElementById("garagingZip4")?.value || "",
+
+            Carrier: "Auto Owners",
+            Policy_Action:
+              document.getElementById("00NU7000005zuNN")?.value || "",
+          };
+
+          document.getElementById("allFormData").value = JSON.stringify(
+            allFormData,
+            null,
+            2
+          );
 
           const formDataJsonInput = document.getElementById("formDataJson");
           if (formDataJsonInput) {
@@ -899,6 +1268,9 @@ document.getElementById("allFormData").value = JSON.stringify(allFormData);
             dialog.classList.add("hidden");
           }
         });
+
+        // Initialize section visibility on load
+        updatePolicyTypeSections();
       });
     </script>
   </body>
